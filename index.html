@@ -2,54 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STRIKE FORCE ARENA</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
-header{background:#151d32;padding:22px 12px;text-align:center;border-bottom:3px solid #e5a400}
-header h1{margin:0;color:#ffc107;font-size:25px}
-header p{margin:7px 0 0;color:#bbb;font-size:12px;letter-spacing:1px}
-main{max-width:1050px;margin:auto;padding:14px}
-.card{background:#172139;padding:17px;border-radius:12px;margin:14px 0}
-h2{color:#ffc107;margin-top:0}
-h3{color:#ffc107}
-input,select{width:100%;padding:12px;margin:6px 0;background:#0b1020;color:white;border:1px solid #52617c;border-radius:7px}
-button{padding:11px 15px;margin:5px 2px;border:0;border-radius:7px;background:#e5a400;color:#111;font-weight:bold;cursor:pointer}
-button.secondary{background:#35435f;color:white}
-button.danger{background:#a83232;color:white}
-nav{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
-nav button{flex:1;min-width:90px}
-.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.stat{background:#0b1020;padding:13px 5px;border-radius:8px;text-align:center}
-.stat strong{display:block;font-size:22px;color:#ffc107}
-.stat small{color:#bbb;font-size:11px}
-.notice{color:#bbb;font-size:13px;line-height:1.6}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:720px}
-th,td{padding:10px 7px;text-align:center;border-bottom:1px solid #39445c;white-space:nowrap}
-th{color:#ffc107;background:#111a2d}
-.rank{color:#ffc107;font-weight:bold}
-.profile-id{color:#ffc107;font-weight:bold}
-hr{border:0;border-top:1px solid #39445c;margin:17px 0}
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
+header{background:#151d32;padding:20px 12px;text-align:center;border-bottom:3px solid #e5a400}
+header h1{margin:0;color:#ffc107;font-size:25px}header p{margin:7px 0 0;color:#bbb;font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px}.card{background:#172139;padding:16px;border-radius:12px;margin:14px 0}
+h2,h3{color:#ffc107;margin-top:0}input,select,textarea{width:100%;padding:12px;margin:6px 0;background:#0b1020;color:white;border:1px solid #52617c;border-radius:7px}
+textarea{min-height:80px}button{padding:11px 14px;margin:5px 2px;border:0;border-radius:7px;background:#e5a400;color:#111;font-weight:bold}
+button.secondary{background:#35435f;color:white}button.danger{background:#a83232;color:white}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}nav button{flex:1;min-width:90px}
+.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:#0b1020;padding:13px 5px;border-radius:8px;text-align:center}.stat strong{display:block;font-size:21px;color:#ffc107}.stat small{color:#bbb;font-size:11px}
+.notice{color:#bbb;font-size:13px;line-height:1.6}.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}th,td{padding:9px 7px;text-align:center;border-bottom:1px solid #39445c;white-space:nowrap}
+th{color:#ffc107;background:#111a2d}.item{background:#0b1020;padding:12px;border-radius:8px;margin:9px 0}
+.item p{margin:6px 0}.tag{color:#ffc107;font-weight:bold}.muted{color:#aaa;font-size:12px}
 footer{text-align:center;padding:20px;color:#888;font-size:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>STRIKE FORCE ARENA</h1>
-<p>STRIKE FORCE E FOOTBALL COMMUNITY</p>
-<p>OFFICIAL PLAYER & RANKING SYSTEM</p>
-</header>
-
+<header><h1>STRIKE FORCE ARENA</h1><p>STRIKE FORCE E FOOTBALL COMMUNITY</p><p>OFFICIAL PLAYER & TOURNAMENT SYSTEM</p></header>
 <main>
-
-<!-- AUTHENTICATION -->
 <section id="auth" class="card">
 <h2>PLAYER ACCOUNT</h2>
-
 <div id="registerBox">
 <h3>New Player Registration</h3>
 <input id="regName" placeholder="Player Name">
@@ -57,625 +35,119 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <input id="regWhatsApp" placeholder="WhatsApp Number">
 <input id="regCountry" placeholder="Country">
 <input id="regEmail" type="email" placeholder="Email Address">
-<input id="regPassword" type="password" placeholder="Password">
-<button onclick="registerPlayer()">REGISTER</button>
-<button class="secondary" onclick="showLogin()">Already Registered? Login</button>
+<input id="regPassword" type="password" placeholder="Password (minimum 6 characters)">
+<button onclick="registerPlayer()">REGISTER</button><button class="secondary" onclick="showLogin()">Already registered? Login</button>
 </div>
-
 <div id="loginBox" class="hidden">
-<h3>Player Login</h3>
-<input id="loginEmail" type="email" placeholder="Email Address">
-<input id="loginPassword" type="password" placeholder="Password">
-<button onclick="loginPlayer()">LOGIN</button>
-<button class="secondary" onclick="showRegister()">Create Account</button>
-</div>
-
-<p id="authMessage" class="notice"></p>
+<h3>Player Login</h3><input id="loginEmail" type="email" placeholder="Email Address"><input id="loginPassword" type="password" placeholder="Password">
+<button onclick="loginPlayer()">LOGIN</button><button class="secondary" onclick="showRegister()">Create Account</button>
+</div><p id="authMessage" class="notice"></p>
 </section>
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
-
-<div class="card">
-<p id="welcome" style="color:#ffc107;font-weight:bold"></p>
+<div class="card"><p id="welcome" class="tag"></p>
 <nav>
-<button onclick="showPage('home')">HOME</button>
-<button onclick="showPage('profile')">PROFILE</button>
-<button onclick="showPage('ranking')">RANKING</button>
-<button id="adminNav" class="hidden" onclick="showPage('admin')">ADMIN</button>
-<button class="secondary" onclick="logout()">LOGOUT</button>
-</nav>
+<button onclick="showPage('home')">HOME</button><button onclick="showPage('profile')">PROFILE</button>
+<button onclick="showPage('ranking')">RANKING</button><button onclick="showPage('tournaments')">TOURNAMENTS</button>
+<button onclick="showPage('fixtures')">FIXTURES</button><button onclick="showPage('results')">RESULTS</button>
+<button onclick="showPage('ballon')">BALLON D'OR</button><button onclick="showPage('notices')">NOTICES</button>
+<button id="adminNav" class="hidden" onclick="showPage('admin')">ADMIN</button><button class="secondary" onclick="logout()">LOGOUT</button>
+</nav></div>
+
+<div id="home" class="card"><h2>WELCOME TO STRIKE FORCE ARENA</h2><p class="notice">Compete. Perform. Earn Your Rank.</p>
+<div class="grid"><div class="stat"><strong id="homeRank">-</strong><small>YOUR RANK</small></div><div class="stat"><strong id="homePoints">0</strong><small>POINTS</small></div><div class="stat"><strong id="homeMatches">0</strong><small>MATCHES</small></div><div class="stat"><strong id="homeWin">0%</strong><small>WIN RATE</small></div></div>
+<div id="homeNotices"></div></div>
+
+<div id="profile" class="card hidden"><h2>PLAYER PROFILE</h2><h3 id="playerName">Player</h3><p id="playerUniqueId" class="tag"></p><p id="playerDetails" class="notice"></p><h3>PERFORMANCE</h3><div class="grid" id="statsGrid"></div><h3>CAREER RECORD</h3><div class="grid" id="careerGrid"></div></div>
+
+<div id="ranking" class="card hidden"><h2>GLOBAL PLAYER RANKING</h2><p class="notice">Priority: Points → Goal Difference → Goals For.</p><div class="table-wrap"><table><thead><tr><th>RANK</th><th>PLAYER</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>WIN%</th><th>PTS</th><th>GF</th><th>GA</th><th>GD</th><th>AIS</th></tr></thead><tbody id="rankingRows"><tr><td colspan="12">Loading...</td></tr></tbody></table></div></div>
+
+<div id="tournaments" class="card hidden"><h2>TOURNAMENTS</h2><p class="notice">Solo • Co-op • Division • Auction • Knockout • League • Club</p><div id="tournamentList">Loading tournaments...</div></div>
+<div id="fixtures" class="card hidden"><h2>FIXTURES & MATCHES</h2><div id="fixtureList">Loading fixtures...</div></div>
+<div id="results" class="card hidden"><h2>SUBMIT MATCH RESULT</h2><p class="notice">Choose your match and submit the final score. Admin will verify it.</p>
+<select id="resultMatch"></select><div class="grid"><input id="myScore" type="number" min="0" placeholder="Your goals"><input id="opponentScore" type="number" min="0" placeholder="Opponent goals"></div><textarea id="resultNote" placeholder="Optional note / score details"></textarea><button onclick="submitResult()">SUBMIT RESULT</button><p id="resultMessage" class="notice"></p><hr><h3>My Submissions</h3><div id="mySubmissions"></div></div>
+
+<div id="ballon" class="card hidden"><h2>MONTHLY BALLON D'OR</h2><p class="notice">Monthly performance recognition. Admin confirms the official winner.</p>
+<h3>Nominate a Player</h3><input id="nomineeUid" placeholder="Player UID"><input id="nomineeReason" placeholder="Reason / performance"><button onclick="nominatePlayer()">SUBMIT NOMINATION</button><p id="nominationMessage" class="notice"></p>
+<hr><h3>Nominees & Winners</h3><div id="ballonList">Loading...</div><h3>HALL OF FAME</h3><div id="hallList"></div></div>
+<div id="notices" class="card hidden"><h2>COMMUNITY NOTICES</h2><div id="noticeList"></div></div>
+
+<div id="admin" class="card hidden"><h2>ADMIN CONTROL PANEL</h2><p class="notice">Exclusive administrator controls. Admin access is assigned securely in Firestore by the project owner.</p>
+<h3>Create Tournament</h3><input id="tName" placeholder="Tournament Name"><select id="tType"><option>Solo</option><option>Co-op</option><option>Division</option><option>Auction</option><option>Knockout</option><option>League</option><option>Club</option></select><input id="tFormat" placeholder="Format / rules (e.g. 8 min, group + knockout)"><input id="tDeadline" placeholder="Registration deadline"><button onclick="createTournament()">CREATE TOURNAMENT</button><p id="tMessage" class="notice"></p>
+<hr><h3>Create Fixture</h3><select id="fixtureTournament"></select><input id="fixtureTitle" placeholder="Match title (e.g. Match 01)"><input id="homeUid" placeholder="Home Player UID"><input id="awayUid" placeholder="Away Player UID"><input id="homeName" placeholder="Home player / team name"><input id="awayName" placeholder="Away player / team name"><button onclick="createFixture()">CREATE FIXTURE</button><p id="fMessage" class="notice"></p>
+<hr><h3>Pending Result Approvals</h3><div id="pendingList"></div>
+<hr><h3>Update Player Statistics Manually</h3><input id="targetUid" placeholder="Player UID"><div class="grid"><input id="statMP" type="number" min="0" placeholder="MP"><input id="statW" type="number" min="0" placeholder="Wins"><input id="statD" type="number" min="0" placeholder="Draws"><input id="statL" type="number" min="0" placeholder="Losses"><input id="statGF" type="number" min="0" placeholder="Goals For"><input id="statGA" type="number" min="0" placeholder="Goals Against"><input id="statGoals" type="number" min="0" placeholder="Total Goals"><input id="statAssists" type="number" min="0" placeholder="Total Assists"><input id="statClean" type="number" min="0" placeholder="Clean Sheets"><input id="statAIS" type="number" min="0" placeholder="AIS"></div><button onclick="saveStats()">SAVE PLAYER STATS</button><p id="adminMessage" class="notice"></p>
+<hr><h3>Publish Notice</h3><input id="noticeTitle" placeholder="Notice title"><textarea id="noticeBody" placeholder="Notice details"></textarea><button onclick="publishNotice()">PUBLISH NOTICE</button><p id="noticeMessage" class="notice"></p>
+<hr><h3>Confirm Monthly BALLON D'OR Winner</h3><input id="winnerMonth" placeholder="Month (e.g. December 2026)"><input id="winnerUid" placeholder="Winner Player UID"><input id="winnerReason" placeholder="Achievement / reason"><button onclick="confirmWinner()">CONFIRM WINNER & ADD TO HALL OF FAME</button><p id="winnerMessage" class="notice"></p>
 </div>
-
-<!-- HOME -->
-<div id="home" class="card">
-<h2>WELCOME TO STRIKE FORCE ARENA</h2>
-<p>Compete. Perform. Earn Your Rank.</p>
-<p class="notice">Your official eFootball community player dashboard.</p>
-<div class="grid">
-<div class="stat"><strong id="homeRank">-</strong><small>YOUR RANK</small></div>
-<div class="stat"><strong id="homePoints">0</strong><small>TOTAL POINTS</small></div>
-<div class="stat"><strong id="homeMatches">0</strong><small>MATCHES PLAYED</small></div>
-<div class="stat"><strong id="homeWin">0%</strong><small>WIN RATE</small></div>
-</div>
-</div>
-
-<!-- PROFILE -->
-<div id="profile" class="card hidden">
-<h2>PLAYER PROFILE</h2>
-<h3 id="playerName">Player Name</h3>
-<p class="profile-id" id="playerUniqueId"></p>
-<p id="playerDetails" class="notice"></p>
-
-<hr>
-<h3>PLAYER PERFORMANCE</h3>
-<div class="grid" id="statsGrid"></div>
-
-<hr>
-<h3>CAREER RECORD</h3>
-<div class="grid" id="careerGrid"></div>
-
-<p class="notice">
-Player statistics are maintained by tournament administration.
-Rankings are calculated from recorded player statistics.
-</p>
-</div>
-
-<!-- RANKING -->
-<div id="ranking" class="card hidden">
-<h2>GLOBAL PLAYER RANKING</h2>
-<p class="notice">Ranking priority: PTS → GD → GF.</p>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>RANK</th>
-<th>PLAYER</th>
-<th>MP</th>
-<th>W</th>
-<th>D</th>
-<th>L</th>
-<th>WIN%</th>
-<th>PTS</th>
-<th>GF</th>
-<th>GA</th>
-<th>GD</th>
-<th>AIS</th>
-</tr>
-</thead>
-<tbody id="rankingRows">
-<tr><td colspan="12">Loading ranking...</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-
-<!-- ADMIN -->
-<div id="admin" class="card hidden">
-<h2>ADMIN CONTROL PANEL</h2>
-<p class="notice">Only an authorized administrator can update player statistics.</p>
-
-<h3>Update Player Statistics</h3>
-<input id="targetUid" placeholder="Player UID (Firebase User UID)">
-<input id="statMP" type="number" min="0" placeholder="MP - Matches Played">
-<input id="statW" type="number" min="0" placeholder="W - Wins">
-<input id="statD" type="number" min="0" placeholder="D - Draws">
-<input id="statL" type="number" min="0" placeholder="L - Losses">
-<input id="statGF" type="number" min="0" placeholder="GF - Goals For">
-<input id="statGA" type="number" min="0" placeholder="GA - Goals Against">
-<input id="statGoals" type="number" min="0" placeholder="Total Goals">
-<input id="statAssists" type="number" min="0" placeholder="Total Assists">
-<input id="statClean" type="number" min="0" placeholder="Clean Sheets">
-<input id="statAIS" type="number" min="0" placeholder="AIS - Average Impact Score">
-
-<button onclick="saveStats()">SAVE PLAYER STATS</button>
-<p id="adminMessage" class="notice"></p>
-
-<hr>
-<h3>How to find Player UID?</h3>
-<p class="notice">Firebase Console → Authentication → Users → Select the player → Copy User UID.</p>
-</div>
-
 </section>
 </main>
-
-<footer>
-STRIKE FORCE E FOOTBALL COMMUNITY<br>
-TOURNAMENT ADMIN: MD RAHAT
-</footer>
+<footer>STRIKE FORCE E FOOTBALL COMMUNITY<br>TOURNAMENT ADMIN: MD RAHAT</footer>
 
 <script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,collection,getDocs,addDoc,query,where,orderBy,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+const firebaseConfig={apiKey:"AIzaSyDTV9Qfp-BkiDVDAsnZJlHDG2l8-kVWcio",authDomain:"strike-force-43ced.firebaseapp.com",projectId:"strike-force-43ced",storageBucket:"strike-force-43ced.firebasestorage.app",messagingSenderId:"319265959532",appId:"1:319265959532:web:69d95c8ed11b7b564df249",measurementId:"G-MCY2LEK02C"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let currentUser=null,currentProfile=null;
+const $=id=>document.getElementById(id);
+const msg=(id,t)=>$(id).textContent=t;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isAdmin=()=>currentProfile?.role==="admin";
 
-import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore,
- doc,
- setDoc,
- getDoc,
- collection,
- getDocs
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-
-/* FIREBASE CONFIG */
-
-const firebaseConfig = {
- apiKey: "AIzaSyDTV9Qfp-BkiDVDAsnZJlHDG2l8-kVWcio",
- authDomain: "strike-force-43ced.firebaseapp.com",
- projectId: "strike-force-43ced",
- storageBucket: "strike-force-43ced.firebasestorage.app",
- messagingSenderId: "319265959532",
- appId: "1:319265959532:web:69d95c8ed11b7b564df249",
- measurementId: "G-MCY2LEK02C"
+window.showLogin=()=>{$("registerBox").classList.add("hidden");$("loginBox").classList.remove("hidden");msg("authMessage","");};
+window.showRegister=()=>{$("loginBox").classList.add("hidden");$("registerBox").classList.remove("hidden");msg("authMessage","");};
+window.registerPlayer=async()=>{
+ const name=$("regName").value.trim(),gameId=$("regGame").value.trim(),whatsapp=$("regWhatsApp").value.trim(),country=$("regCountry").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
+ if(!name||!email||password.length<6){msg("authMessage","Name, email and password (6+ characters) are required.");return;}
+ try{msg("authMessage","Creating account...");const cred=await createUserWithEmailAndPassword(auth,email,password),uid=cred.user.uid,uniquePlayerId="SF"+uid.slice(0,8).toUpperCase();
+ await setDoc(doc(db,"users",uid),{name,email,gameId,whatsapp,country,uniquePlayerId,role:"player",rating:0,createdAt:new Date().toISOString()});
+ await setDoc(doc(db,"publicPlayers",uid),{name,gameId,country,uniquePlayerId,createdAt:new Date().toISOString()});
+ msg("authMessage","Registration successful.");}catch(e){msg("authMessage",e.message);}
 };
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-let currentUser = null;
-let currentProfile = null;
-
-const $ = id => document.getElementById(id);
-
-
-/* AUTH MESSAGE */
-
-function authMessage(text){
- $("authMessage").textContent = text;
-}
-
-function adminMessage(text){
- $("adminMessage").textContent = text;
-}
-
-
-/* REGISTER / LOGIN PAGE */
-
-window.showLogin = () => {
- $("registerBox").classList.add("hidden");
- $("loginBox").classList.remove("hidden");
- authMessage("");
+window.loginPlayer=async()=>{try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);msg("authMessage","Login successful.");}catch(e){msg("authMessage",e.message);}};
+window.logout=()=>signOut(auth);
+window.showPage=async page=>{
+ ["home","profile","ranking","tournaments","fixtures","results","ballon","notices","admin"].forEach(id=>$(id).classList.toggle("hidden",id!==page));
+ if(page==="profile")await loadProfile();if(page==="ranking")await loadRanking();if(page==="tournaments")await loadTournaments();
+ if(page==="fixtures")await loadFixtures();if(page==="results")await loadResultTools();if(page==="ballon")await loadBallon();if(page==="notices")await loadNotices();
+ if(page==="admin"&&isAdmin())await loadAdminData();
 };
-
-window.showRegister = () => {
- $("loginBox").classList.add("hidden");
- $("registerBox").classList.remove("hidden");
- authMessage("");
-};
-
-
-/* PLAYER REGISTRATION */
-
-window.registerPlayer = async () => {
-
- const name = $("regName").value.trim();
- const game = $("regGame").value.trim();
- const whatsapp = $("regWhatsApp").value.trim();
- const country = $("regCountry").value.trim();
- const email = $("regEmail").value.trim();
- const password = $("regPassword").value;
-
- if(!name || !email || !password){
-  authMessage("Name, Email and Password are required.");
-  return;
- }
-
- if(password.length < 6){
-  authMessage("Password must be at least 6 characters.");
-  return;
- }
-
- try{
-
-  authMessage("Creating your account...");
-
-  const result = await createUserWithEmailAndPassword(
-   auth,email,password
-  );
-
-  const uid = result.user.uid;
-
-  const uniqueId = "SF" + uid.substring(0,8).toUpperCase();
-
-  await setDoc(doc(db,"users",uid),{
-   name:name,
-   email:email,
-   gameId:game,
-   whatsapp:whatsapp,
-   country:country,
-   uniquePlayerId:uniqueId,
-   role:"player",
-   rating:0,
-   createdAt:new Date().toISOString()
-  });
-
-  authMessage("Registration successful!");
-
- }catch(error){
-  authMessage(error.message);
- }
-
-};
-
-
-/* PLAYER LOGIN */
-
-window.loginPlayer = async () => {
-
- const email = $("loginEmail").value.trim();
- const password = $("loginPassword").value;
-
- if(!email || !password){
-  authMessage("Enter Email and Password.");
-  return;
- }
-
- try{
-  authMessage("Logging in...");
-
-  await signInWithEmailAndPassword(
-   auth,email,password
-  );
-
-  authMessage("Login successful!");
-
- }catch(error){
-  authMessage(error.message);
- }
-
-};
-
-
-/* LOGOUT */
-
-window.logout = async () => {
- try{
-  await signOut(auth);
- }catch(error){
-  alert(error.message);
- }
-};
-
-
-/* PAGE NAVIGATION */
-
-window.showPage = page => {
-
- ["home","profile","ranking","admin"].forEach(id=>{
-  $(id).classList.toggle("hidden",id !== page);
- });
-
- if(page==="profile") loadProfile();
- if(page==="ranking") loadRanking();
-
-};
-
-
-/* STAT CARD */
-
-function statCard(label,value){
- const div = document.createElement("div");
- div.className="stat";
-
- const strong = document.createElement("strong");
- strong.textContent=value ?? 0;
-
- const small = document.createElement("small");
- small.textContent=label;
-
- div.append(strong,small);
- return div;
-}
-
-
-/* LOAD PLAYER PROFILE */
-
-async function loadProfile(){
-
- if(!currentUser) return;
-
- try{
-
-  const userSnap = await getDoc(
-   doc(db,"users",currentUser.uid)
-  );
-
-  const statsSnap = await getDoc(
-   doc(db,"playerStats",currentUser.uid)
-  );
-
-  const u = userSnap.exists() ? userSnap.data() : {};
-  const s = statsSnap.exists() ? statsSnap.data() : {};
-
-  const MP = Number(s.MP || 0);
-  const W = Number(s.W || 0);
-  const D = Number(s.D || 0);
-  const L = Number(s.L || 0);
-  const GF = Number(s.GF || 0);
-  const GA = Number(s.GA || 0);
-  const GD = GF-GA;
-  const PTS = Number(s.PTS ?? (W*3+D));
-  const AIS = Number(s.AIS || 0);
-  const goals = Number(s.goals || 0);
-  const assists = Number(s.assists || 0);
-  const clean = Number(s.cleanSheets || 0);
-
-  const winRate = MP ? (W/MP*100).toFixed(1)+"%" : "0%";
-
-  $("playerName").textContent=u.name || "Player";
-  $("playerUniqueId").textContent=
-   "PLAYER ID: "+(u.uniquePlayerId || "-");
-
-  $("playerDetails").textContent=
-   "Game ID: "+(u.gameId || "-")+
-   " | WhatsApp: "+(u.whatsapp || "-")+
-   " | Country: "+(u.country || "-");
-
-  $("statsGrid").replaceChildren(
-   statCard("MATCHES PLAYED",MP),
-   statCard("WINS",W),
-   statCard("DRAWS",D),
-   statCard("LOSSES",L),
-   statCard("WIN RATE",winRate),
-   statCard("POINTS",PTS),
-   statCard("GOALS FOR",GF),
-   statCard("GOALS AGAINST",GA),
-   statCard("GOAL DIFFERENCE",GD),
-   statCard("AIS",AIS)
-  );
-
-  $("careerGrid").replaceChildren(
-   statCard("TOTAL GOALS",goals),
-   statCard("TOTAL ASSISTS",assists),
-   statCard("CLEAN SHEETS",clean),
-   statCard("PLAYER RATING",Number(u.rating || 0))
-  );
-
-  await updateHomeStats(PTS,MP,winRate);
-
- }catch(error){
-  console.error(error);
- }
-
-}
-
-
-/* HOME DASHBOARD */
-
-async function updateHomeStats(PTS,MP,winRate){
-
- const all = await getDocs(collection(db,"playerStats"));
-
- const list = all.docs.map(d=>({
-  uid:d.id,
-  ...d.data()
- }));
-
- list.sort((a,b)=>
-  Number(b.PTS || 0)-Number(a.PTS || 0) ||
-  ((Number(b.GF||0)-Number(b.GA||0))-
-   (Number(a.GF||0)-Number(a.GA||0))) ||
-  Number(b.GF||0)-Number(a.GF||0)
- );
-
- const rank = list.findIndex(x=>x.uid===currentUser.uid);
-
- $("homeRank").textContent=rank>=0 ? "#"+(rank+1) : "-";
- $("homePoints").textContent=PTS;
- $("homeMatches").textContent=MP;
- $("homeWin").textContent=winRate;
-
-}
-
-
-/* PLAYER RANKING */
-
-async function loadRanking(){
-
- const body=$("rankingRows");
-
- body.innerHTML="<tr><td colspan='12'>Loading...</td></tr>";
-
- try{
-
-  const statsSnap=await getDocs(collection(db,"playerStats"));
-  const usersSnap=await getDocs(collection(db,"users"));
-
-  const users={};
-
-  usersSnap.forEach(d=>{
-   users[d.id]=d.data();
-  });
-
-  const list=statsSnap.docs.map(d=>{
-   const s=d.data();
-   return {
-    uid:d.id,
-    ...s,
-    name:users[d.id]?.name || "Unknown Player"
-   };
-  });
-
-  list.sort((a,b)=>
-   Number(b.PTS || 0)-Number(a.PTS || 0) ||
-   ((Number(b.GF||0)-Number(b.GA||0))-
-    (Number(a.GF||0)-Number(a.GA||0))) ||
-   Number(b.GF||0)-Number(a.GF||0)
-  );
-
-  body.replaceChildren();
-
-  if(list.length===0){
-   body.innerHTML="<tr><td colspan='12'>No ranking data available yet.</td></tr>";
-   return;
-  }
-
-  list.forEach((p,index)=>{
-
-   const MP=Number(p.MP||0);
-   const W=Number(p.W||0);
-   const D=Number(p.D||0);
-   const L=Number(p.L||0);
-   const GF=Number(p.GF||0);
-   const GA=Number(p.GA||0);
-   const GD=GF-GA;
-   const PTS=Number(p.PTS ?? (W*3+D));
-   const AIS=Number(p.AIS||0);
-   const winRate=MP ? (W/MP*100).toFixed(1)+"%" : "0%";
-
-   const values=[
-    "#"+(index+1),
-    p.name,
-    MP,W,D,L,winRate,PTS,GF,GA,GD,AIS
-   ];
-
-   const tr=document.createElement("tr");
-
-   values.forEach((value,i)=>{
-    const td=document.createElement("td");
-    td.textContent=value;
-    if(i===0) td.className="rank";
-    tr.appendChild(td);
-   });
-
-   body.appendChild(tr);
-
-  });
-
- }catch(error){
-  body.innerHTML="<tr><td colspan='12'>Unable to load ranking.</td></tr>";
-  console.error(error);
- }
-
-}
-
-
-/* ADMIN STATISTICS UPDATE */
-
-window.saveStats = async () => {
-
- if(!currentProfile || currentProfile.role!=="admin"){
-  adminMessage("Admin permission required.");
-  return;
- }
-
- const uid=$("targetUid").value.trim();
-
- if(!uid){
-  adminMessage("Enter Player UID.");
-  return;
- }
-
- const MP=Number($("statMP").value||0);
- const W=Number($("statW").value||0);
- const D=Number($("statD").value||0);
- const L=Number($("statL").value||0);
- const GF=Number($("statGF").value||0);
- const GA=Number($("statGA").value||0);
- const goals=Number($("statGoals").value||0);
- const assists=Number($("statAssists").value||0);
- const cleanSheets=Number($("statClean").value||0);
- const AIS=Number($("statAIS").value||0);
-
- if(W+D+L>MP){
-  adminMessage("W + D + L cannot exceed MP.");
-  return;
- }
-
- try{
-
-  adminMessage("Saving statistics...");
-
-  const PTS=W*3+D;
-
-  await setDoc(doc(db,"playerStats",uid),{
-   uid:uid,
-   MP:MP,
-   W:W,
-   D:D,
-   L:L,
-   GF:GF,
-   GA:GA,
-   GD:GF-GA,
-   PTS:PTS,
-   AIS:AIS,
-   goals:goals,
-   assists:assists,
-   cleanSheets:cleanSheets,
-   updatedAt:new Date().toISOString()
-  });
-
-  adminMessage("Player statistics saved successfully.");
-
- }catch(error){
-  adminMessage("Error: "+error.message);
- }
-
-};
-
-
-/* AUTH STATE */
-
-onAuthStateChanged(auth,async user=>{
-
- currentUser=user;
-
- if(!user){
-
-  $("auth").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
-  $("adminNav").classList.add("hidden");
-
-  return;
- }
-
- try{
-
-  const snap=await getDoc(doc(db,"users",user.uid));
-
-  if(!snap.exists()){
-   await signOut(auth);
-   authMessage("Player profile not found.");
-   return;
-  }
-
-  currentProfile=snap.data();
-
-  $("auth").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-
-  $("welcome").textContent=
-   "WELCOME, "+(currentProfile.name || "PLAYER");
-
-  if(currentProfile.role==="admin"){
-   $("adminNav").classList.remove("hidden");
-  }else{
-   $("adminNav").classList.add("hidden");
-  }
-
-  showPage("home");
-  await loadProfile();
-
- }catch(error){
-  console.error(error);
-  authMessage(error.message);
- }
-
-});
-
+function statCard(label,value){const d=document.createElement("div");d.className="stat";d.innerHTML=`<strong>${esc(value??0)}</strong><small>${esc(label)}</small>`;return d;}
+async function getStats(uid){const s=await getDoc(doc(db,"playerStats",uid));return s.exists()?s.data():{};}
+async function loadProfile(){if(!currentUser)return;try{const u=currentProfile||{},s=await getStats(currentUser.uid),MP=+s.MP||0,W=+s.W||0,D=+s.D||0,L=+s.L||0,GF=+s.GF||0,GA=+s.GA||0,PTS=s.PTS??(W*3+D),wr=MP?(W/MP*100).toFixed(1)+"%":"0%";
+ $("playerName").textContent=u.name||"Player";$("playerUniqueId").textContent="PLAYER ID: "+(u.uniquePlayerId||"-");$("playerDetails").textContent=`Game ID: ${u.gameId||"-"} | WhatsApp: ${u.whatsapp||"-"} | Country: ${u.country||"-"}`;
+ $("statsGrid").replaceChildren(statCard("MATCHES",MP),statCard("WINS",W),statCard("DRAWS",D),statCard("LOSSES",L),statCard("WIN RATE",wr),statCard("POINTS",PTS),statCard("GF",GF),statCard("GA",GA),statCard("GD",GF-GA),statCard("AIS",s.AIS||0));
+ $("careerGrid").replaceChildren(statCard("TOTAL GOALS",s.goals||0),statCard("ASSISTS",s.assists||0),statCard("CLEAN SHEETS",s.cleanSheets||0),statCard("PLAYER RATING",u.rating||0));await updateHomeStats();}catch(e){console.error(e);}}
+async function updateHomeStats(){const snap=await getDocs(collection(db,"playerStats")),list=snap.docs.map(d=>({uid:d.id,...d.data()}));list.sort(sortStats);const s=await getStats(currentUser.uid),MP=+s.MP||0,W=+s.W||0;$("homeRank").textContent=list.findIndex(x=>x.uid===currentUser.uid)>=0?"#"+(list.findIndex(x=>x.uid===currentUser.uid)+1):"-";$("homePoints").textContent=s.PTS??(W*3+(+s.D||0));$("homeMatches").textContent=MP;$("homeWin").textContent=MP?(W/MP*100).toFixed(1)+"%":"0%";}
+function sortStats(a,b){return (+b.PTS||((+b.W||0)*3+(+b.D||0)))-(+a.PTS||((+a.W||0)*3+(+a.D||0)))||((+b.GF||0)-(+b.GA||0))-((+a.GF||0)-(+a.GA||0))||(+b.GF||0)-(+a.GF||0);}
+async function loadRanking(){const body=$("rankingRows");body.innerHTML="<tr><td colspan='12'>Loading...</td></tr>";try{const [ss,us]=await Promise.all([getDocs(collection(db,"playerStats")),getDocs(collection(db,"publicPlayers"))]);const users={};us.forEach(d=>users[d.id]=d.data());const list=ss.docs.map(d=>({uid:d.id,...d.data(),name:users[d.id]?.name||"Player"})).sort(sortStats);body.replaceChildren();if(!list.length){body.innerHTML="<tr><td colspan='12'>No ranking data yet.</td></tr>";return;}list.forEach((p,i)=>{const MP=+p.MP||0,W=+p.W||0,D=+p.D||0,L=+p.L||0,GF=+p.GF||0,GA=+p.GA||0,row=[i+1,p.name,MP,W,D,L,MP?(W/MP*100).toFixed(1)+"%":"0%",p.PTS??W*3+D,GF,GA,GF-GA,p.AIS||0];const tr=document.createElement("tr");row.forEach((v,j)=>{const td=document.createElement("td");td.textContent=v;if(j===0)td.className="tag";tr.append(td);});body.append(tr);});}catch(e){body.innerHTML=`<tr><td colspan="12">${esc(e.message)}</td></tr>`;}}
+async function loadTournaments(){const box=$("tournamentList");box.textContent="Loading...";try{const s=await getDocs(collection(db,"tournaments"));box.innerHTML="";if(s.empty){box.textContent="No tournaments announced yet.";return;}s.forEach(d=>{const t=d.data(),el=document.createElement("div");el.className="item";el.innerHTML=`<p class="tag">${esc(t.name)} — ${esc(t.type)}</p><p>${esc(t.format||"")}</p><p class="muted">Registration deadline: ${esc(t.deadline||"Not set")} | Status: ${esc(t.status||"Open")}</p>`;box.append(el);});}catch(e){box.textContent=e.message;}}
+async function loadFixtures(){const box=$("fixtureList");box.textContent="Loading...";try{const s=await getDocs(collection(db,"matches"));box.innerHTML="";const sel=$("resultMatch");sel.innerHTML="";s.forEach(d=>{const m=d.data(),el=document.createElement("div");el.className="item";el.innerHTML=`<p class="tag">${esc(m.title||"Match")} — ${esc(m.tournamentName||"Tournament")}</p><p>${esc(m.homeName||"Home")} vs ${esc(m.awayName||"Away")}</p><p class="muted">Status: ${esc(m.status||"Scheduled")}</p>`;box.append(el);if(m.status==="scheduled"&&(m.playerUids||[]).includes(currentUser.uid)){const o=document.createElement("option");o.value=d.id;o.textContent=`${m.title||"Match"}: ${m.homeName} vs ${m.awayName}`;sel.append(o);}});if(!s.size)box.textContent="No fixtures yet.";}catch(e){box.textContent=e.message;}}
+window.submitResult=async()=>{const matchId=$("resultMatch").value;if(!matchId){msg("resultMessage","No available match selected.");return;}const a=Number($("myScore").value),b=Number($("opponentScore").value);if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0){msg("resultMessage","Enter valid scores.");return;}try{const m=await getDoc(doc(db,"matches",matchId));if(!m.exists())throw Error("Match not found.");const data=m.data();if(!(data.playerUids||[]).includes(currentUser.uid))throw Error("This is not your match.");await addDoc(collection(db,"matchSubmissions"),{matchId,playerUid:currentUser.uid,scoreA:a,scoreB:b,note:$("resultNote").value.trim(),status:"pending",createdAt:serverTimestamp()});msg("resultMessage","Result submitted. Waiting for admin approval.");await loadMySubmissions();}catch(e){msg("resultMessage",e.message);}};
+async function loadResultTools(){await loadFixtures();await loadMySubmissions();}
+async function loadMySubmissions(){const box=$("mySubmissions");try{const s=await getDocs(query(collection(db,"matchSubmissions"),where("playerUid","==",currentUser.uid)));box.innerHTML="";s.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.textContent=`${x.scoreA}-${x.scoreB} | ${x.status}`;box.append(el);});if(!s.size)box.textContent="No submissions yet.";}catch(e){box.textContent=e.message;}}
+window.createTournament=async()=>{if(!isAdmin())return;try{await addDoc(collection(db,"tournaments"),{name:$("tName").value.trim(),type:$("tType").value,format:$("tFormat").value.trim(),deadline:$("tDeadline").value.trim(),status:"Open",createdAt:serverTimestamp(),createdBy:currentUser.uid});msg("tMessage","Tournament created.");await loadTournaments();await loadAdminData();}catch(e){msg("tMessage",e.message);}};
+window.createFixture=async()=>{if(!isAdmin())return;try{const tid=$("fixtureTournament").value;if(!tid)throw Error("Create a tournament first.");const ts=await getDoc(doc(db,"tournaments",tid));if(!ts.exists())throw Error("Tournament not found.");const homeUid=$("homeUid").value.trim(),awayUid=$("awayUid").value.trim();if(!homeUid||!awayUid||homeUid===awayUid)throw Error("Enter two different player UIDs.");await addDoc(collection(db,"matches"),{tournamentId:tid,tournamentName:ts.data().name,title:$("fixtureTitle").value.trim()||"Match",homeUid,awayUid,homeName:$("homeName").value.trim()||"Home",awayName:$("awayName").value.trim()||"Away",playerUids:[homeUid,awayUid],status:"scheduled",createdAt:serverTimestamp()});msg("fMessage","Fixture created.");await loadFixtures();}catch(e){msg("fMessage",e.message);}};
+async function loadAdminData(){if(!isAdmin())return;const ts=await getDocs(collection(db,"tournaments")),sel=$("fixtureTournament");sel.innerHTML="";ts.forEach(d=>{const o=document.createElement("option");o.value=d.id;o.textContent=d.data().name;sel.append(o);});const subs=await getDocs(query(collection(db,"matchSubmissions"),where("status","==","pending")));const box=$("pendingList");box.innerHTML="";if(!subs.size)box.textContent="No pending submissions.";subs.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.innerHTML=`<p>Match: ${esc(x.matchId)} | Player UID: ${esc(x.playerUid)}</p><p class="tag">Submitted score: ${esc(x.scoreA)} - ${esc(x.scoreB)}</p><button onclick="approveResult('${d.id}')">APPROVE</button><button class="danger" onclick="rejectResult('${d.id}')">REJECT</button>`;box.append(el);});}
+window.approveResult=async sid=>{if(!isAdmin())return;try{await runTransaction(db,async tx=>{const subRef=doc(db,"matchSubmissions",sid),subSnap=await tx.get(subRef);if(!subSnap.exists()||subSnap.data().status!=="pending")throw Error("Submission already processed.");const sub=subSnap.data(),matchRef=doc(db,"matches",sub.matchId),matchSnap=await tx.get(matchRef);if(!matchSnap.exists())throw Error("Match not found.");const m=matchSnap.data();if(m.status!=="scheduled")throw Error("Match is not scheduled.");const homeUid=m.homeUid,awayUid=m.awayUid,homeScore=Number(sub.scoreA),awayScore=Number(sub.scoreB);
+ const homeRef=doc(db,"playerStats",homeUid),awayRef=doc(db,"playerStats",awayUid),[hs,as]=await Promise.all([tx.get(homeRef),tx.get(awayRef)]);const h=hs.exists()?hs.data():{},a=as.exists()?as.data():{};
+ const upd=(old,gf,ga)=>{const W=(+old.W||0)+(gf>ga?1:0),D=(+old.D||0)+(gf===ga?1:0),L=(+old.L||0)+(gf<ga?1:0),MP=(+old.MP||0)+1,GF=(+old.GF||0)+gf,GA=(+old.GA||0)+ga;return {...old,MP,W,D,L,GF,GA,GD:GF-GA,PTS:W*3+D,updatedAt:new Date().toISOString()};};
+ // Scores are entered from the submitting player's perspective; normalize to home/away.
+ const homePerspective=sub.playerUid===homeUid,hscr=homePerspective?homeScore:awayScore,ascr=homePerspective?awayScore:homeScore;
+ tx.set(homeRef,upd(h,hscr,ascr),{merge:true});tx.set(awayRef,upd(a,ascr,hscr),{merge:true});
+ tx.update(matchRef,{status:"completed",homeScore:hscr,awayScore:ascr,approvedAt:new Date().toISOString(),approvedBy:currentUser.uid});tx.update(subRef,{status:"approved",reviewedAt:new Date().toISOString(),reviewedBy:currentUser.uid});});msg("adminMessage","Result approved and statistics updated.");await loadAdminData();}catch(e){msg("adminMessage",e.message);}};
+window.rejectResult=async sid=>{if(!isAdmin())return;try{await setDoc(doc(db,"matchSubmissions",sid),{status:"rejected",reviewedAt:new Date().toISOString(),reviewedBy:currentUser.uid},{merge:true});await loadAdminData();}catch(e){msg("adminMessage",e.message);}};
+window.saveStats=async()=>{if(!isAdmin())return;const uid=$("targetUid").value.trim();if(!uid){msg("adminMessage","Enter Player UID.");return;}const MP=+$("statMP").value||0,W=+$("statW").value||0,D=+$("statD").value||0,L=+$("statL").value||0,GF=+$("statGF").value||0,GA=+$("statGA").value||0;if(W+D+L>MP){msg("adminMessage","W + D + L cannot exceed MP.");return;}try{await setDoc(doc(db,"playerStats",uid),{uid,MP,W,D,L,GF,GA,GD:GF-GA,PTS:W*3+D,goals:+$("statGoals").value||0,assists:+$("statAssists").value||0,cleanSheets:+$("statClean").value||0,AIS:+$("statAIS").value||0,updatedAt:new Date().toISOString()});msg("adminMessage","Statistics saved.");}catch(e){msg("adminMessage",e.message);}};
+window.nominatePlayer=async()=>{const uid=$("nomineeUid").value.trim();if(!uid){msg("nominationMessage","Enter nominee Player UID.");return;}try{await addDoc(collection(db,"ballonDorNominations"),{nomineeUid:uid,reason:$("nomineeReason").value.trim(),nominatedBy:currentUser.uid,month:new Date().toLocaleString("en-US",{month:"long",year:"numeric"}),createdAt:serverTimestamp()});msg("nominationMessage","Nomination submitted.");}catch(e){msg("nominationMessage",e.message);}};
+async function loadBallon(){const box=$("ballonList"),hall=$("hallList");box.textContent="Loading...";try{const [ns,ws]=await Promise.all([getDocs(collection(db,"ballonDorNominations")),getDocs(collection(db,"ballonDor"))]);box.innerHTML="";ns.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.textContent=`Nominee UID: ${x.nomineeUid} | ${x.month||""} | ${x.reason||""}`;box.append(el);});if(!ns.size)box.textContent="No nominations yet.";box.innerHTML+= "<hr><h3>Official Winners</h3>";ws.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.innerHTML=`<p class="tag">🏆 ${esc(x.month)} — ${esc(x.winnerName||x.winnerUid)}</p><p>${esc(x.reason||"")}</p>`;box.append(el);});hall.innerHTML="";ws.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.textContent=`🏆 ${x.month}: ${x.winnerName||x.winnerUid}`;hall.append(el);});if(!ws.size)hall.textContent="Hall of Fame is waiting for its first champion.";}catch(e){box.textContent=e.message;}}
+window.confirmWinner=async()=>{if(!isAdmin())return;const uid=$("winnerUid").value.trim(),month=$("winnerMonth").value.trim();if(!uid||!month){msg("winnerMessage","Month and winner UID required.");return;}try{const u=await getDoc(doc(db,"publicPlayers",uid));await addDoc(collection(db,"ballonDor"),{winnerUid:uid,winnerName:u.exists()?u.data().name:"Player",month,reason:$("winnerReason").value.trim(),confirmedBy:currentUser.uid,createdAt:serverTimestamp()});msg("winnerMessage","Winner confirmed and added to Hall of Fame.");await loadBallon();}catch(e){msg("winnerMessage",e.message);}};
+window.publishNotice=async()=>{if(!isAdmin())return;try{await addDoc(collection(db,"notices"),{title:$("noticeTitle").value.trim(),body:$("noticeBody").value.trim(),createdAt:serverTimestamp(),createdBy:currentUser.uid});msg("noticeMessage","Notice published.");await loadNotices();}catch(e){msg("noticeMessage",e.message);}};
+async function loadNotices(){const box=$("noticeList"),home=$("homeNotices");try{const s=await getDocs(collection(db,"notices"));box.innerHTML="";home.innerHTML="";s.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.innerHTML=`<p class="tag">${esc(x.title)}</p><p>${esc(x.body)}</p>`;box.append(el);home.append(el.cloneNode(true));});if(!s.size)box.textContent="No notices yet.";}catch(e){box.textContent=e.message;}}
+onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){currentProfile=null;$("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");$("adminNav").classList.add("hidden");return;}
+ try{const s=await getDoc(doc(db,"users",user.uid));if(!s.exists()){await signOut(auth);msg("authMessage","Player profile not found. Please register again.");return;}currentProfile=s.data();$("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcome").textContent="WELCOME, "+(currentProfile.name||"PLAYER");$("adminNav").classList.toggle("hidden",!isAdmin());await showPage("home");await loadNotices();}catch(e){console.error(e);msg("authMessage",e.message);}});
 </script>
 </body>
-       </html>
+                                                                                     </html>
