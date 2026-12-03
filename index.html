@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+ <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0b1020">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STRIKE FORCE ARENA</title>
@@ -147,13 +149,8 @@ window.confirmWinner=async()=>{if(!isAdmin())return;const uid=$("winnerUid").val
 window.publishNotice=async()=>{if(!isAdmin())return;try{await addDoc(collection(db,"notices"),{title:$("noticeTitle").value.trim(),body:$("noticeBody").value.trim(),createdAt:serverTimestamp(),createdBy:currentUser.uid});msg("noticeMessage","Notice published.");await loadNotices();}catch(e){msg("noticeMessage",e.message);}};
 async function loadNotices(){const box=$("noticeList"),home=$("homeNotices");try{const s=await getDocs(collection(db,"notices"));box.innerHTML="";home.innerHTML="";s.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.innerHTML=`<p class="tag">${esc(x.title)}</p><p>${esc(x.body)}</p>`;box.append(el);home.append(el.cloneNode(true));});if(!s.size)box.textContent="No notices yet.";}catch(e){box.textContent=e.message;}}
 onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){currentProfile=null;$("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");$("adminNav").classList.add("hidden");return;}
- try{const s=await getDoc(doc(db,"users",user.uid));if(!s.exists()){await signOut(auth);msg("authMessage","Player profile not found. Please register again.");return;}currentProfile=s.data();$("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcome").textContent="WELCOME, "+(currentProfile.name||"PLAYER");$("adminNav").classList.toggle("hidden",!isAdmin());await showPage("home");await loadNotices();}catch(e){console.error(e);msg("authMessage",e.message);}});
-</script>
-<link rel="manifest" href="./manifest.json">
-
-<meta name="theme-color" content="#0b1020">
-
-<script>
+ try{const s=await getDoc(doc(db,"users",user.uid));if(!s.exists()){await signOut(auth);msg("authMessage","Player profile not found. Please register again.");return;}currentProfile=s.data();$("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcome").textContent="WELCOME, "+(currentProfile.name||"PLAYER");$("adminNav").classList.toggle("hidden",!isAdmin());await showPage("home");await loadNotices();}catch(e){console.error(e);msg("authMessage",e.message);}})
+ <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
