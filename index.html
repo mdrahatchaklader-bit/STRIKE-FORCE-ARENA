@@ -23,7 +23,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
-<body>
+ <body>
 <header><h1>STRIKE FORCE ARENA</h1><p>STRIKE FORCE E FOOTBALL COMMUNITY</p><p>OFFICIAL PLAYER & TOURNAMENT SYSTEM</p></header>
 <main>
 <section id="auth" class="card">
@@ -149,5 +149,17 @@ async function loadNotices(){const box=$("noticeList"),home=$("homeNotices");try
 onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){currentProfile=null;$("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");$("adminNav").classList.add("hidden");return;}
  try{const s=await getDoc(doc(db,"users",user.uid));if(!s.exists()){await signOut(auth);msg("authMessage","Player profile not found. Please register again.");return;}currentProfile=s.data();$("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcome").textContent="WELCOME, "+(currentProfile.name||"PLAYER");$("adminNav").classList.toggle("hidden",!isAdmin());await showPage("home");await loadNotices();}catch(e){console.error(e);msg("authMessage",e.message);}});
 </script>
-</body>
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#0b1020">
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.log("SW Error:", error));
+  });
+}
+</script>
+ </body>
                                                                                      </html>
