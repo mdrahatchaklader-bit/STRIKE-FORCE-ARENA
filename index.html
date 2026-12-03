@@ -1,1 +1,74 @@
-এই কোডে হোমপেজ, টুর্নামেন্ট, প্লেয়ার লগইন ও রেজিস্ট্রেশনের প্রাথমিক ডিজাইন থাকবে।
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRIKE FORCE E FOOTBALL ARENA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1b;color:white;font-family:Arial,sans-serif}
+header{background:#111d31;padding:20px}
+.logo{font-size:25px;font-weight:bold;color:#ffbd35}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+nav a{color:white;text-decoration:none}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(140deg,#203c60,#080e1b)}
+.hero h1{font-size:34px;color:#ffc342}
+.hero p{color:#cbd5e1;line-height:1.7}
+.btn{display:inline-block;background:#f5b72c;color:#111;padding:13px 20px;border-radius:7px;text-decoration:none;font-weight:bold;margin:8px}
+section{padding:25px 18px}
+h2{color:#ffc342}
+.card{background:#142239;padding:20px;border:1px solid #30435e;border-radius:12px;margin:12px 0}
+.card p{color:#cbd5e1;line-height:1.6}
+input{width:100%;padding:13px;margin:8px 0;background:#091426;color:white;border:1px solid #42516a;border-radius:7px}
+footer{text-align:center;background:#111d31;padding:25px;color:#cbd5e1;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚽ STRIKE FORCE</div>
+E FOOTBALL ARENA
+<nav>
+<a href="#home">Home</a>
+<a href="#tournaments">Tournaments</a>
+<a href="#register">Registration</a>
+<a href="#login">Login</a>
+</nav>
+</header>
+<div class="hero" id="home">
+<p>WELCOME TO STRIKE FORCE COMMUNITY</p>
+<h1>E FOOTBALL ARENA</h1>
+<p>PLAY • COMPETE • BECOME CHAMPION</p>
+<a class="btn" href="#tournaments">EXPLORE TOURNAMENTS</a>
+<a class="btn" href="#register">JOIN NOW</a>
+</div>
+<section id="tournaments">
+<h2>🏆 TOURNAMENTS</h2>
+<div class="card"><h3>SOLO TOURNAMENT</h3><p>Compete with players and prove your skills.</p>Coming Soon</div>
+<div class="card"><h3>CO-OP TOURNAMENT</h3><p>Play together and fight for victory.</p>Coming Soon</div>
+<div class="card"><h3>CLUB TOURNAMENT</h3><p>Represent your club.</p>Coming Soon</div>
+</section>
+<section id="register">
+<h2>📝 PLAYER REGISTRATION</h2>
+<div class="card">
+<input placeholder="Player Name">
+<input placeholder="eFootball Username">
+<input placeholder="eFootball User ID">
+<input placeholder="WhatsApp Number">
+<p>Online registration will be activated soon.</p>
+</div>
+</section>
+<section id="login">
+<h2>🔐 PLAYER LOGIN</h2>
+<div class="card">
+<input placeholder="Email Address">
+<input type="password" placeholder="Password">
+<p>Login system will be activated soon.</p>
+</div>
+</section>
+<footer>
+STRIKE FORCE E FOOTBALL COMMUNITY<br>
+TOURNAMENT ADMIN: MD RAHAT<br>
+© 2026 STRIKE FORCE ARENA
+</footer>
+</body>
+</html>
