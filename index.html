@@ -1,74 +1,190 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STRIKE FORCE E FOOTBALL ARENA</title>
+<title>STRIKE FORCE ARENA</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080e1b;color:white;font-family:Arial,sans-serif}
-header{background:#111d31;padding:20px}
-.logo{font-size:25px;font-weight:bold;color:#ffbd35}
-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
-nav a{color:white;text-decoration:none}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(140deg,#203c60,#080e1b)}
-.hero h1{font-size:34px;color:#ffc342}
-.hero p{color:#cbd5e1;line-height:1.7}
-.btn{display:inline-block;background:#f5b72c;color:#111;padding:13px 20px;border-radius:7px;text-decoration:none;font-weight:bold;margin:8px}
-section{padding:25px 18px}
-h2{color:#ffc342}
-.card{background:#142239;padding:20px;border:1px solid #30435e;border-radius:12px;margin:12px 0}
-.card p{color:#cbd5e1;line-height:1.6}
-input{width:100%;padding:13px;margin:8px 0;background:#091426;color:white;border:1px solid #42516a;border-radius:7px}
-footer{text-align:center;background:#111d31;padding:25px;color:#cbd5e1;line-height:1.8}
+header{background:#111d31;padding:20px;text-align:center;border-bottom:2px solid #fbc342}
+.logo{font-size:23px;font-weight:bold;color:#fbc342}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:#14233b;padding:20px;border-radius:13px;margin:15px 0;border:1px solid #293d5b}
+h2,h3{color:#fbc342}
+input{width:100%;padding:13px;margin:8px 0;border-radius:7px;border:1px solid #52647e;background:#0b1629;color:white;font-size:15px}
+button{padding:12px 16px;border:0;border-radius:7px;background:#fbc342;color:#101827;font-weight:bold;margin:5px;cursor:pointer}
+nav{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+nav button{background:#263c5d;color:white}
+.hidden{display:none}
+.muted{color:#bdc9da;line-height:1.6}
+#message{color:#fbc342;white-space:pre-wrap}
+footer{text-align:center;color:#8999b1;padding:25px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">⚽ STRIKE FORCE</div>
-E FOOTBALL ARENA
-<nav>
-<a href="#home">Home</a>
-<a href="#tournaments">Tournaments</a>
-<a href="#register">Registration</a>
-<a href="#login">Login</a>
-</nav>
+<div class="logo">⚽ STRIKE FORCE ARENA</div>
+<p>STRIKE FORCE E FOOTBALL COMMUNITY</p>
 </header>
-<div class="hero" id="home">
-<p>WELCOME TO STRIKE FORCE COMMUNITY</p>
-<h1>E FOOTBALL ARENA</h1>
-<p>PLAY • COMPETE • BECOME CHAMPION</p>
-<a class="btn" href="#tournaments">EXPLORE TOURNAMENTS</a>
-<a class="btn" href="#register">JOIN NOW</a>
-</div>
-<section id="tournaments">
-<h2>🏆 TOURNAMENTS</h2>
-<div class="card"><h3>SOLO TOURNAMENT</h3><p>Compete with players and prove your skills.</p>Coming Soon</div>
-<div class="card"><h3>CO-OP TOURNAMENT</h3><p>Play together and fight for victory.</p>Coming Soon</div>
-<div class="card"><h3>CLUB TOURNAMENT</h3><p>Represent your club.</p>Coming Soon</div>
-</section>
-<section id="register">
-<h2>📝 PLAYER REGISTRATION</h2>
+
+<main>
+<section id="auth">
 <div class="card">
-<input placeholder="Player Name">
-<input placeholder="eFootball Username">
-<input placeholder="eFootball User ID">
-<input placeholder="WhatsApp Number">
-<p>Online registration will be activated soon.</p>
+<h2>PLAYER REGISTRATION</h2>
+<input id="regName" placeholder="তোমার নাম">
+<input id="regEmail" type="email" placeholder="ইমেইল">
+<input id="regPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+<button id="registerBtn">REGISTER</button>
 </div>
-</section>
-<section id="login">
-<h2>🔐 PLAYER LOGIN</h2>
+
 <div class="card">
-<input placeholder="Email Address">
-<input type="password" placeholder="Password">
-<p>Login system will be activated soon.</p>
+<h2>PLAYER / ADMIN LOGIN</h2>
+<input id="loginEmail" type="email" placeholder="ইমেইল">
+<input id="loginPass" type="password" placeholder="পাসওয়ার্ড">
+<button id="loginBtn">LOGIN</button>
+<p class="muted">অ্যাকাউন্ট না থাকলে উপরে Registration করো।</p>
+</div>
+<p id="message"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>WELCOME TO STRIKE FORCE ARENA</h2>
+<p id="welcome"></p>
+<button id="logoutBtn">LOGOUT</button>
+</div>
+
+<nav>
+<button data-page="home">HOME</button>
+<button data-page="solo">SOLO</button>
+<button data-page="coop">CO-OP</button>
+<button data-page="division">DIVISION</button>
+<button data-page="ballon">BALLON D'OR</button>
+<button data-page="admin">ADMIN</button>
+</nav>
+
+<div id="home" class="card page">
+<h2>PLAYER DASHBOARD</h2>
+<p class="muted">তোমার STRIKE FORCE ARENA-তে স্বাগতম।</p>
+<p>এখানে তোমার Tournament, Match এবং Ranking দেখা যাবে।</p>
+</div>
+
+<div id="solo" class="card page hidden">
+<h2>SOLO TOURNAMENT</h2>
+<p class="muted">Solo Tournament-এর Registration, Fixtures ও Results এখানে যুক্ত হবে।</p>
+</div>
+
+<div id="coop" class="card page hidden">
+<h2>CO-OP TOURNAMENT</h2>
+<p class="muted">Co-Op Tournament, Team Registration ও Match Results এখানে যুক্ত হবে।</p>
+</div>
+
+<div id="division" class="card page hidden">
+<h2>DIVISION TOURNAMENT</h2>
+<p class="muted">Division League, Player Draft, Points Table ও Champion তালিকা এখানে যুক্ত হবে।</p>
+</div>
+
+<div id="ballon" class="card page hidden">
+<h2>🏆 MONTHLY BALLON D'OR</h2>
+<p class="muted">সব Tournament-এর পারফরম্যান্স বিবেচনা করে মাসিক Nomination, Ranking ও Winner এখানে প্রকাশ করা হবে।</p>
+</div>
+
+<div id="admin" class="card page hidden">
+<h2>ADMIN PANEL</h2>
+<p class="muted">Admin অনুমতি ছাড়া এই অংশের পরিচালনামূলক ফিচার ব্যবহার করা যাবে না।</p>
+<p id="adminStatus">Admin permission যাচাই করা হচ্ছে।</p>
 </div>
 </section>
-<footer>
-STRIKE FORCE E FOOTBALL COMMUNITY<br>
-TOURNAMENT ADMIN: MD RAHAT<br>
-© 2026 STRIKE FORCE ARENA
-</footer>
+</main>
+
+<footer>© 2026 STRIKE FORCE ARENA | ADMIN: MD RAHAT</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {
+ getAuth, createUserWithEmailAndPassword,
+ signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {
+ getFirestore, doc, setDoc, getDoc
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDTV9Qfp-BkiDVDAsnZJlHDG2l8-kVWcio",
+ authDomain: "strike-force-43ced.firebaseapp.com",
+ projectId: "strike-force-43ced",
+ storageBucket: "strike-force-43ced.firebasestorage.app",
+ messagingSenderId: "319265959532",
+ appId: "1:319265959532:web:69d95c8ed11b7b564df249",
+ measurementId: "G-MCY2LEK02C"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const message = text => $("message").textContent = text;
+
+$("registerBtn").onclick = async () => {
+ const name = $("regName").value.trim();
+ const email = $("regEmail").value.trim();
+ const password = $("regPass").value;
+ if(!name || !email || password.length < 6){
+  message("নাম, সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও।");
+  return;
+ }
+ try{
+  const result = await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",result.user.uid),{
+   name:name,
+   email:email,
+   role:"player",
+   createdAt:new Date().toISOString()
+  });
+  message("Registration সফল হয়েছে!");
+ }catch(error){message(error.message);}
+};
+
+$("loginBtn").onclick = async () => {
+ try{
+  await signInWithEmailAndPassword(
+   auth,
+   $("loginEmail").value.trim(),
+   $("loginPass").value
+  );
+  message("Login সফল!");
+ }catch(error){message(error.message);}
+};
+
+$("logoutBtn").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth,async user => {
+ if(user){
+  $("auth").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("welcome").textContent = "Logged in: " + user.email;
+  try{
+   const snap = await getDoc(doc(db,"users",user.uid));
+   const role = snap.exists() ? snap.data().role : "player";
+   $("adminStatus").textContent =
+    role === "admin" ? "Admin account verified." : "তুমি Player account দিয়ে Login করেছ।";
+  }catch(error){
+   $("adminStatus").textContent = "Permission setup এখনো বাকি।";
+  }
+ }else{
+  $("auth").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+ }
+});
+
+document.querySelectorAll("nav button").forEach(button=>{
+ button.onclick = ()=>{
+  document.querySelectorAll(".page").forEach(page=>page.classList.add("hidden"));
+  $(button.dataset.page).classList.remove("hidden");
+ };
+});
+</script>
 </body>
 </html>
