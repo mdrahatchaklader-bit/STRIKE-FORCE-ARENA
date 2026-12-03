@@ -1,0 +1,11 @@
+{
+  "name": "STRIKE FORCE ARENA",
+  "short_name": "SF ARENA",
+  "description": "STRIKE FORCE E FOOTBALL COMMUNITY Tournament App",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020"
+}
