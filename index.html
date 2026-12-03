@@ -1027,6 +1027,8 @@ onAuthStateChanged(auth, async user => {
       return;
     }
     currentProfile = profileSnap.data();
+    console.log("ADMIN DEBUG:", currentUser.uid, currentProfile);
+msg("authMessage", "Your role: " + (currentProfile.role || "NO ROLE"));
     $("auth").classList.add("hidden");
     $("dashboard").classList.remove("hidden");
     $("welcome").textContent = "WELCOME, " + (currentProfile.name || "PLAYER");
