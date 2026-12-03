@@ -1,114 +1,215 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STRIKE FORCE ARENA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080e1b;color:white;font-family:Arial,sans-serif}
-header{background:#111d31;padding:20px;text-align:center;border-bottom:2px solid #fbc342}
-.logo{font-size:23px;font-weight:bold;color:#fbc342}
-main{max-width:850px;margin:auto;padding:18px}
-.card{background:#14233b;padding:20px;border-radius:13px;margin:15px 0;border:1px solid #293d5b}
-h2,h3{color:#fbc342}
-input{width:100%;padding:13px;margin:8px 0;border-radius:7px;border:1px solid #52647e;background:#0b1629;color:white;font-size:15px}
-button{padding:12px 16px;border:0;border-radius:7px;background:#fbc342;color:#101827;font-weight:bold;margin:5px;cursor:pointer}
-nav{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
-nav button{background:#263c5d;color:white}
-.hidden{display:none}
-.muted{color:#bdc9da;line-height:1.6}
-#message{color:#fbc342;white-space:pre-wrap}
-footer{text-align:center;color:#8999b1;padding:25px}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
+header{background:#151d32;padding:22px 12px;text-align:center;border-bottom:3px solid #e5a400}
+header h1{margin:0;color:#ffc107;font-size:25px}
+header p{margin:7px 0 0;color:#bbb;font-size:12px;letter-spacing:1px}
+main{max-width:1050px;margin:auto;padding:14px}
+.card{background:#172139;padding:17px;border-radius:12px;margin:14px 0}
+h2{color:#ffc107;margin-top:0}
+h3{color:#ffc107}
+input,select{width:100%;padding:12px;margin:6px 0;background:#0b1020;color:white;border:1px solid #52617c;border-radius:7px}
+button{padding:11px 15px;margin:5px 2px;border:0;border-radius:7px;background:#e5a400;color:#111;font-weight:bold;cursor:pointer}
+button.secondary{background:#35435f;color:white}
+button.danger{background:#a83232;color:white}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+nav button{flex:1;min-width:90px}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#0b1020;padding:13px 5px;border-radius:8px;text-align:center}
+.stat strong{display:block;font-size:22px;color:#ffc107}
+.stat small{color:#bbb;font-size:11px}
+.notice{color:#bbb;font-size:13px;line-height:1.6}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:720px}
+th,td{padding:10px 7px;text-align:center;border-bottom:1px solid #39445c;white-space:nowrap}
+th{color:#ffc107;background:#111a2d}
+.rank{color:#ffc107;font-weight:bold}
+.profile-id{color:#ffc107;font-weight:bold}
+hr{border:0;border-top:1px solid #39445c;margin:17px 0}
+footer{text-align:center;padding:20px;color:#888;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">⚽ STRIKE FORCE ARENA</div>
+<h1>STRIKE FORCE ARENA</h1>
 <p>STRIKE FORCE E FOOTBALL COMMUNITY</p>
+<p>OFFICIAL PLAYER & RANKING SYSTEM</p>
 </header>
 
 <main>
-<section id="auth">
-<div class="card">
-<h2>PLAYER REGISTRATION</h2>
-<input id="regName" placeholder="তোমার নাম">
-<input id="regEmail" type="email" placeholder="ইমেইল">
-<input id="regPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
-<button id="registerBtn">REGISTER</button>
+
+<!-- AUTHENTICATION -->
+<section id="auth" class="card">
+<h2>PLAYER ACCOUNT</h2>
+
+<div id="registerBox">
+<h3>New Player Registration</h3>
+<input id="regName" placeholder="Player Name">
+<input id="regGame" placeholder="eFootball Game ID">
+<input id="regWhatsApp" placeholder="WhatsApp Number">
+<input id="regCountry" placeholder="Country">
+<input id="regEmail" type="email" placeholder="Email Address">
+<input id="regPassword" type="password" placeholder="Password">
+<button onclick="registerPlayer()">REGISTER</button>
+<button class="secondary" onclick="showLogin()">Already Registered? Login</button>
 </div>
 
-<div class="card">
-<h2>PLAYER / ADMIN LOGIN</h2>
-<input id="loginEmail" type="email" placeholder="ইমেইল">
-<input id="loginPass" type="password" placeholder="পাসওয়ার্ড">
-<button id="loginBtn">LOGIN</button>
-<p class="muted">অ্যাকাউন্ট না থাকলে উপরে Registration করো।</p>
+<div id="loginBox" class="hidden">
+<h3>Player Login</h3>
+<input id="loginEmail" type="email" placeholder="Email Address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="loginPlayer()">LOGIN</button>
+<button class="secondary" onclick="showRegister()">Create Account</button>
 </div>
-<p id="message"></p>
+
+<p id="authMessage" class="notice"></p>
 </section>
 
+<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
+
 <div class="card">
-<h2>WELCOME TO STRIKE FORCE ARENA</h2>
-<p id="welcome"></p>
-<button id="logoutBtn">LOGOUT</button>
-</div>
-
+<p id="welcome" style="color:#ffc107;font-weight:bold"></p>
 <nav>
-<button data-page="home">HOME</button>
-<button data-page="solo">SOLO</button>
-<button data-page="coop">CO-OP</button>
-<button data-page="division">DIVISION</button>
-<button data-page="ballon">BALLON D'OR</button>
-<button data-page="admin">ADMIN</button>
+<button onclick="showPage('home')">HOME</button>
+<button onclick="showPage('profile')">PROFILE</button>
+<button onclick="showPage('ranking')">RANKING</button>
+<button id="adminNav" class="hidden" onclick="showPage('admin')">ADMIN</button>
+<button class="secondary" onclick="logout()">LOGOUT</button>
 </nav>
-
-<div id="home" class="card page">
-<h2>PLAYER DASHBOARD</h2>
-<p class="muted">তোমার STRIKE FORCE ARENA-তে স্বাগতম।</p>
-<p>এখানে তোমার Tournament, Match এবং Ranking দেখা যাবে।</p>
 </div>
 
-<div id="solo" class="card page hidden">
-<h2>SOLO TOURNAMENT</h2>
-<p class="muted">Solo Tournament-এর Registration, Fixtures ও Results এখানে যুক্ত হবে।</p>
+<!-- HOME -->
+<div id="home" class="card">
+<h2>WELCOME TO STRIKE FORCE ARENA</h2>
+<p>Compete. Perform. Earn Your Rank.</p>
+<p class="notice">Your official eFootball community player dashboard.</p>
+<div class="grid">
+<div class="stat"><strong id="homeRank">-</strong><small>YOUR RANK</small></div>
+<div class="stat"><strong id="homePoints">0</strong><small>TOTAL POINTS</small></div>
+<div class="stat"><strong id="homeMatches">0</strong><small>MATCHES PLAYED</small></div>
+<div class="stat"><strong id="homeWin">0%</strong><small>WIN RATE</small></div>
+</div>
 </div>
 
-<div id="coop" class="card page hidden">
-<h2>CO-OP TOURNAMENT</h2>
-<p class="muted">Co-Op Tournament, Team Registration ও Match Results এখানে যুক্ত হবে।</p>
+<!-- PROFILE -->
+<div id="profile" class="card hidden">
+<h2>PLAYER PROFILE</h2>
+<h3 id="playerName">Player Name</h3>
+<p class="profile-id" id="playerUniqueId"></p>
+<p id="playerDetails" class="notice"></p>
+
+<hr>
+<h3>PLAYER PERFORMANCE</h3>
+<div class="grid" id="statsGrid"></div>
+
+<hr>
+<h3>CAREER RECORD</h3>
+<div class="grid" id="careerGrid"></div>
+
+<p class="notice">
+Player statistics are maintained by tournament administration.
+Rankings are calculated from recorded player statistics.
+</p>
 </div>
 
-<div id="division" class="card page hidden">
-<h2>DIVISION TOURNAMENT</h2>
-<p class="muted">Division League, Player Draft, Points Table ও Champion তালিকা এখানে যুক্ত হবে।</p>
+<!-- RANKING -->
+<div id="ranking" class="card hidden">
+<h2>GLOBAL PLAYER RANKING</h2>
+<p class="notice">Ranking priority: PTS → GD → GF.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>RANK</th>
+<th>PLAYER</th>
+<th>MP</th>
+<th>W</th>
+<th>D</th>
+<th>L</th>
+<th>WIN%</th>
+<th>PTS</th>
+<th>GF</th>
+<th>GA</th>
+<th>GD</th>
+<th>AIS</th>
+</tr>
+</thead>
+<tbody id="rankingRows">
+<tr><td colspan="12">Loading ranking...</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 
-<div id="ballon" class="card page hidden">
-<h2>🏆 MONTHLY BALLON D'OR</h2>
-<p class="muted">সব Tournament-এর পারফরম্যান্স বিবেচনা করে মাসিক Nomination, Ranking ও Winner এখানে প্রকাশ করা হবে।</p>
+<!-- ADMIN -->
+<div id="admin" class="card hidden">
+<h2>ADMIN CONTROL PANEL</h2>
+<p class="notice">Only an authorized administrator can update player statistics.</p>
+
+<h3>Update Player Statistics</h3>
+<input id="targetUid" placeholder="Player UID (Firebase User UID)">
+<input id="statMP" type="number" min="0" placeholder="MP - Matches Played">
+<input id="statW" type="number" min="0" placeholder="W - Wins">
+<input id="statD" type="number" min="0" placeholder="D - Draws">
+<input id="statL" type="number" min="0" placeholder="L - Losses">
+<input id="statGF" type="number" min="0" placeholder="GF - Goals For">
+<input id="statGA" type="number" min="0" placeholder="GA - Goals Against">
+<input id="statGoals" type="number" min="0" placeholder="Total Goals">
+<input id="statAssists" type="number" min="0" placeholder="Total Assists">
+<input id="statClean" type="number" min="0" placeholder="Clean Sheets">
+<input id="statAIS" type="number" min="0" placeholder="AIS - Average Impact Score">
+
+<button onclick="saveStats()">SAVE PLAYER STATS</button>
+<p id="adminMessage" class="notice"></p>
+
+<hr>
+<h3>How to find Player UID?</h3>
+<p class="notice">Firebase Console → Authentication → Users → Select the player → Copy User UID.</p>
 </div>
 
-<div id="admin" class="card page hidden">
-<h2>ADMIN PANEL</h2>
-<p class="muted">Admin অনুমতি ছাড়া এই অংশের পরিচালনামূলক ফিচার ব্যবহার করা যাবে না।</p>
-<p id="adminStatus">Admin permission যাচাই করা হচ্ছে।</p>
-</div>
 </section>
 </main>
 
-<footer>© 2026 STRIKE FORCE ARENA | ADMIN: MD RAHAT</footer>
+<footer>
+STRIKE FORCE E FOOTBALL COMMUNITY<br>
+TOURNAMENT ADMIN: MD RAHAT
+</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 import {
- getFirestore, doc, setDoc, getDoc
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+ getFirestore,
+ doc,
+ setDoc,
+ getDoc,
+ collection,
+ getDocs
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* FIREBASE CONFIG */
 
 const firebaseConfig = {
  apiKey: "AIzaSyDTV9Qfp-BkiDVDAsnZJlHDG2l8-kVWcio",
@@ -124,67 +225,457 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const $ = id => document.getElementById(id);
-const message = text => $("message").textContent = text;
+let currentUser = null;
+let currentProfile = null;
 
-$("registerBtn").onclick = async () => {
+const $ = id => document.getElementById(id);
+
+
+/* AUTH MESSAGE */
+
+function authMessage(text){
+ $("authMessage").textContent = text;
+}
+
+function adminMessage(text){
+ $("adminMessage").textContent = text;
+}
+
+
+/* REGISTER / LOGIN PAGE */
+
+window.showLogin = () => {
+ $("registerBox").classList.add("hidden");
+ $("loginBox").classList.remove("hidden");
+ authMessage("");
+};
+
+window.showRegister = () => {
+ $("loginBox").classList.add("hidden");
+ $("registerBox").classList.remove("hidden");
+ authMessage("");
+};
+
+
+/* PLAYER REGISTRATION */
+
+window.registerPlayer = async () => {
+
  const name = $("regName").value.trim();
+ const game = $("regGame").value.trim();
+ const whatsapp = $("regWhatsApp").value.trim();
+ const country = $("regCountry").value.trim();
  const email = $("regEmail").value.trim();
- const password = $("regPass").value;
- if(!name || !email || password.length < 6){
-  message("নাম, সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও।");
+ const password = $("regPassword").value;
+
+ if(!name || !email || !password){
+  authMessage("Name, Email and Password are required.");
   return;
  }
+
+ if(password.length < 6){
+  authMessage("Password must be at least 6 characters.");
+  return;
+ }
+
  try{
-  const result = await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,"users",result.user.uid),{
+
+  authMessage("Creating your account...");
+
+  const result = await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  const uid = result.user.uid;
+
+  const uniqueId = "SF" + uid.substring(0,8).toUpperCase();
+
+  await setDoc(doc(db,"users",uid),{
    name:name,
    email:email,
+   gameId:game,
+   whatsapp:whatsapp,
+   country:country,
+   uniquePlayerId:uniqueId,
    role:"player",
+   rating:0,
    createdAt:new Date().toISOString()
   });
-  message("Registration সফল হয়েছে!");
- }catch(error){message(error.message);}
+
+  authMessage("Registration successful!");
+
+ }catch(error){
+  authMessage(error.message);
+ }
+
 };
 
-$("loginBtn").onclick = async () => {
+
+/* PLAYER LOGIN */
+
+window.loginPlayer = async () => {
+
+ const email = $("loginEmail").value.trim();
+ const password = $("loginPassword").value;
+
+ if(!email || !password){
+  authMessage("Enter Email and Password.");
+  return;
+ }
+
  try{
+  authMessage("Logging in...");
+
   await signInWithEmailAndPassword(
-   auth,
-   $("loginEmail").value.trim(),
-   $("loginPass").value
+   auth,email,password
   );
-  message("Login সফল!");
- }catch(error){message(error.message);}
+
+  authMessage("Login successful!");
+
+ }catch(error){
+  authMessage(error.message);
+ }
+
 };
 
-$("logoutBtn").onclick = () => signOut(auth);
 
-onAuthStateChanged(auth,async user => {
- if(user){
-  $("auth").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  $("welcome").textContent = "Logged in: " + user.email;
-  try{
-   const snap = await getDoc(doc(db,"users",user.uid));
-   const role = snap.exists() ? snap.data().role : "player";
-   $("adminStatus").textContent =
-    role === "admin" ? "Admin account verified." : "তুমি Player account দিয়ে Login করেছ।";
-  }catch(error){
-   $("adminStatus").textContent = "Permission setup এখনো বাকি।";
+/* LOGOUT */
+
+window.logout = async () => {
+ try{
+  await signOut(auth);
+ }catch(error){
+  alert(error.message);
+ }
+};
+
+
+/* PAGE NAVIGATION */
+
+window.showPage = page => {
+
+ ["home","profile","ranking","admin"].forEach(id=>{
+  $(id).classList.toggle("hidden",id !== page);
+ });
+
+ if(page==="profile") loadProfile();
+ if(page==="ranking") loadRanking();
+
+};
+
+
+/* STAT CARD */
+
+function statCard(label,value){
+ const div = document.createElement("div");
+ div.className="stat";
+
+ const strong = document.createElement("strong");
+ strong.textContent=value ?? 0;
+
+ const small = document.createElement("small");
+ small.textContent=label;
+
+ div.append(strong,small);
+ return div;
+}
+
+
+/* LOAD PLAYER PROFILE */
+
+async function loadProfile(){
+
+ if(!currentUser) return;
+
+ try{
+
+  const userSnap = await getDoc(
+   doc(db,"users",currentUser.uid)
+  );
+
+  const statsSnap = await getDoc(
+   doc(db,"playerStats",currentUser.uid)
+  );
+
+  const u = userSnap.exists() ? userSnap.data() : {};
+  const s = statsSnap.exists() ? statsSnap.data() : {};
+
+  const MP = Number(s.MP || 0);
+  const W = Number(s.W || 0);
+  const D = Number(s.D || 0);
+  const L = Number(s.L || 0);
+  const GF = Number(s.GF || 0);
+  const GA = Number(s.GA || 0);
+  const GD = GF-GA;
+  const PTS = Number(s.PTS ?? (W*3+D));
+  const AIS = Number(s.AIS || 0);
+  const goals = Number(s.goals || 0);
+  const assists = Number(s.assists || 0);
+  const clean = Number(s.cleanSheets || 0);
+
+  const winRate = MP ? (W/MP*100).toFixed(1)+"%" : "0%";
+
+  $("playerName").textContent=u.name || "Player";
+  $("playerUniqueId").textContent=
+   "PLAYER ID: "+(u.uniquePlayerId || "-");
+
+  $("playerDetails").textContent=
+   "Game ID: "+(u.gameId || "-")+
+   " | WhatsApp: "+(u.whatsapp || "-")+
+   " | Country: "+(u.country || "-");
+
+  $("statsGrid").replaceChildren(
+   statCard("MATCHES PLAYED",MP),
+   statCard("WINS",W),
+   statCard("DRAWS",D),
+   statCard("LOSSES",L),
+   statCard("WIN RATE",winRate),
+   statCard("POINTS",PTS),
+   statCard("GOALS FOR",GF),
+   statCard("GOALS AGAINST",GA),
+   statCard("GOAL DIFFERENCE",GD),
+   statCard("AIS",AIS)
+  );
+
+  $("careerGrid").replaceChildren(
+   statCard("TOTAL GOALS",goals),
+   statCard("TOTAL ASSISTS",assists),
+   statCard("CLEAN SHEETS",clean),
+   statCard("PLAYER RATING",Number(u.rating || 0))
+  );
+
+  await updateHomeStats(PTS,MP,winRate);
+
+ }catch(error){
+  console.error(error);
+ }
+
+}
+
+
+/* HOME DASHBOARD */
+
+async function updateHomeStats(PTS,MP,winRate){
+
+ const all = await getDocs(collection(db,"playerStats"));
+
+ const list = all.docs.map(d=>({
+  uid:d.id,
+  ...d.data()
+ }));
+
+ list.sort((a,b)=>
+  Number(b.PTS || 0)-Number(a.PTS || 0) ||
+  ((Number(b.GF||0)-Number(b.GA||0))-
+   (Number(a.GF||0)-Number(a.GA||0))) ||
+  Number(b.GF||0)-Number(a.GF||0)
+ );
+
+ const rank = list.findIndex(x=>x.uid===currentUser.uid);
+
+ $("homeRank").textContent=rank>=0 ? "#"+(rank+1) : "-";
+ $("homePoints").textContent=PTS;
+ $("homeMatches").textContent=MP;
+ $("homeWin").textContent=winRate;
+
+}
+
+
+/* PLAYER RANKING */
+
+async function loadRanking(){
+
+ const body=$("rankingRows");
+
+ body.innerHTML="<tr><td colspan='12'>Loading...</td></tr>";
+
+ try{
+
+  const statsSnap=await getDocs(collection(db,"playerStats"));
+  const usersSnap=await getDocs(collection(db,"users"));
+
+  const users={};
+
+  usersSnap.forEach(d=>{
+   users[d.id]=d.data();
+  });
+
+  const list=statsSnap.docs.map(d=>{
+   const s=d.data();
+   return {
+    uid:d.id,
+    ...s,
+    name:users[d.id]?.name || "Unknown Player"
+   };
+  });
+
+  list.sort((a,b)=>
+   Number(b.PTS || 0)-Number(a.PTS || 0) ||
+   ((Number(b.GF||0)-Number(b.GA||0))-
+    (Number(a.GF||0)-Number(a.GA||0))) ||
+   Number(b.GF||0)-Number(a.GF||0)
+  );
+
+  body.replaceChildren();
+
+  if(list.length===0){
+   body.innerHTML="<tr><td colspan='12'>No ranking data available yet.</td></tr>";
+   return;
   }
- }else{
+
+  list.forEach((p,index)=>{
+
+   const MP=Number(p.MP||0);
+   const W=Number(p.W||0);
+   const D=Number(p.D||0);
+   const L=Number(p.L||0);
+   const GF=Number(p.GF||0);
+   const GA=Number(p.GA||0);
+   const GD=GF-GA;
+   const PTS=Number(p.PTS ?? (W*3+D));
+   const AIS=Number(p.AIS||0);
+   const winRate=MP ? (W/MP*100).toFixed(1)+"%" : "0%";
+
+   const values=[
+    "#"+(index+1),
+    p.name,
+    MP,W,D,L,winRate,PTS,GF,GA,GD,AIS
+   ];
+
+   const tr=document.createElement("tr");
+
+   values.forEach((value,i)=>{
+    const td=document.createElement("td");
+    td.textContent=value;
+    if(i===0) td.className="rank";
+    tr.appendChild(td);
+   });
+
+   body.appendChild(tr);
+
+  });
+
+ }catch(error){
+  body.innerHTML="<tr><td colspan='12'>Unable to load ranking.</td></tr>";
+  console.error(error);
+ }
+
+}
+
+
+/* ADMIN STATISTICS UPDATE */
+
+window.saveStats = async () => {
+
+ if(!currentProfile || currentProfile.role!=="admin"){
+  adminMessage("Admin permission required.");
+  return;
+ }
+
+ const uid=$("targetUid").value.trim();
+
+ if(!uid){
+  adminMessage("Enter Player UID.");
+  return;
+ }
+
+ const MP=Number($("statMP").value||0);
+ const W=Number($("statW").value||0);
+ const D=Number($("statD").value||0);
+ const L=Number($("statL").value||0);
+ const GF=Number($("statGF").value||0);
+ const GA=Number($("statGA").value||0);
+ const goals=Number($("statGoals").value||0);
+ const assists=Number($("statAssists").value||0);
+ const cleanSheets=Number($("statClean").value||0);
+ const AIS=Number($("statAIS").value||0);
+
+ if(W+D+L>MP){
+  adminMessage("W + D + L cannot exceed MP.");
+  return;
+ }
+
+ try{
+
+  adminMessage("Saving statistics...");
+
+  const PTS=W*3+D;
+
+  await setDoc(doc(db,"playerStats",uid),{
+   uid:uid,
+   MP:MP,
+   W:W,
+   D:D,
+   L:L,
+   GF:GF,
+   GA:GA,
+   GD:GF-GA,
+   PTS:PTS,
+   AIS:AIS,
+   goals:goals,
+   assists:assists,
+   cleanSheets:cleanSheets,
+   updatedAt:new Date().toISOString()
+  });
+
+  adminMessage("Player statistics saved successfully.");
+
+ }catch(error){
+  adminMessage("Error: "+error.message);
+ }
+
+};
+
+
+/* AUTH STATE */
+
+onAuthStateChanged(auth,async user=>{
+
+ currentUser=user;
+
+ if(!user){
+
   $("auth").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
+  $("adminNav").classList.add("hidden");
+
+  return;
  }
+
+ try{
+
+  const snap=await getDoc(doc(db,"users",user.uid));
+
+  if(!snap.exists()){
+   await signOut(auth);
+   authMessage("Player profile not found.");
+   return;
+  }
+
+  currentProfile=snap.data();
+
+  $("auth").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+
+  $("welcome").textContent=
+   "WELCOME, "+(currentProfile.name || "PLAYER");
+
+  if(currentProfile.role==="admin"){
+   $("adminNav").classList.remove("hidden");
+  }else{
+   $("adminNav").classList.add("hidden");
+  }
+
+  showPage("home");
+  await loadProfile();
+
+ }catch(error){
+  console.error(error);
+  authMessage(error.message);
+ }
+
 });
 
-document.querySelectorAll("nav button").forEach(button=>{
- button.onclick = ()=>{
-  document.querySelectorAll(".page").forEach(page=>page.classList.add("hidden"));
-  $(button.dataset.page).classList.remove("hidden");
- };
-});
 </script>
 </body>
-</html>
+       </html>
