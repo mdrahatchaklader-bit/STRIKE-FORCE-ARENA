@@ -288,5 +288,92 @@ window.publishNotice=async()=>{if(!isAdmin())return;try{const title=$("noticeTit
 async function loadNotices(){const s=await getDocs(collection(db,"notices")),box=$("noticeList"),home=$("homeNotices");box.replaceChildren();home.replaceChildren();s.forEach(d=>{const x=d.data();for(const target of [box,home]){const el=document.createElement("div");el.className="item";const h=document.createElement("p");h.className="tag";h.textContent=x.title||"Notice";const p=document.createElement("p");p.textContent=x.body||"";el.append(h,p);target.append(el);}});if(s.empty)box.textContent="No notices yet.";}
 onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){currentProfile=null;$("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");$("adminNav").classList.add("hidden");return;}
  try{const p=await getDoc(doc(db,"users",user.uid));if(!p.exists()){await signOut(auth);msg("authMessage","Player profile not found. Contact admin.");return;}currentProfile=p.data();$("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcome").textContent="WELCOME, "+(currentProfile.name||"PLAYER");$("adminNav").classList.toggle("hidden",!isAdmin());await showPage("home");await loadNotices();}catch(e){console.error(e);$("auth").classList.remove("hidden");msg("authMessage","Account loading error: "+friendlyError(e));}});
+window.loadTournamentManageList=async()=>{
+ if(!isAdmin())return;
+
+ const box=$("tournamentManageList");
+ box.replaceChildren();
+
+ const snap=await getDocs(collection(db,"tournaments"));
+
+ if(snap.empty){
+  box.textContent="No tournaments found.";
+  return;
+ }
+
+ snap.forEach(d=>{
+  const t=d.data();
+  const el=document.createElement("div");
+  el.className="item";
+
+  const title=document.createElement("p");
+  title.className="tag";
+  title.textContent=t.name||"Tournament";
+
+  const status=document.createElement("p");
+  status.className="muted";
+  status.textContent="Status: "+(t.status||"Open");
+
+  const btn=document.createElement("button");
+  btn.className="danger";
+  btn.textContent="DELETE TOURNAMENT";
+  btn.onclick=()=>deleteTournament(d.id,t.name);
+
+  el.append(title,status,btn);
+  box.append(el);
+ });
+};
+
+window.deleteTournament=async(id,name)=>{
+ if(!isAdmin())return;
+
+ if(!confirm(
+  "Delete "+name+"?\n\nAll related registrations, fixtures and submissions will also be deleted. This cannot be undone."
+ ))return;
+
+ try{
+  const reg=await getDocs(query(
+   collection(db,"tournamentRegistrations"),
+   where("tournamentId","==",id)
+  ));
+
+  const matches=await getDocs(query(
+   collection(db,"matches"),
+   where("tournamentId","==",id)
+  ));
+
+  const submissionDocs=[];
+
+  for(const m of matches.docs){
+   const subs=await getDocs(query(
+    collection(db,"matchSubmissions"),
+    where("matchId","==",m.id)
+   ));
+   submissionDocs.push(...subs.docs);
+  }
+
+  const refs=[
+   ...reg.docs.map(d=>d.ref),
+   ...submissionDocs.map(d=>d.ref),
+   ...matches.docs.map(d=>d.ref),
+   doc(db,"tournaments",id)
+  ];
+
+  for(let i=0;i<refs.length;i+=450){
+   const batch=writeBatch(db);
+   refs.slice(i,i+450).forEach(ref=>batch.delete(ref));
+   await batch.commit();
+  }
+
+  alert("Tournament and related data deleted.");
+
+  await loadTournamentManageList();
+  await loadTournaments();
+  await loadAdminData();
+
+ }catch(e){
+  alert("Delete failed: "+friendlyError(e));
+ }
+};
 </script>
 </body></html>
