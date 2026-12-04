@@ -398,16 +398,17 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* তোমার পুরোনো index.html থেকে আসল firebaseConfig এখানে বসাও */
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_EXISTING_API_KEY",
+  apiKey: "AIzaSyDTV9Qfp-BkiDVDAsnZJlHDG2l8-kVWcio",
   authDomain: "strike-force-43ced.firebaseapp.com",
   projectId: "strike-force-43ced",
   storageBucket: "strike-force-43ced.firebasestorage.app",
-  messagingSenderId: "PASTE_YOUR_EXISTING_SENDER_ID",
-  appId: "PASTE_YOUR_EXISTING_APP_ID"
+  messagingSenderId: "319265959532",
+  appId: "1:319265959532:web:69d95c8ed11b7b564df249",
+  measurementId: "G-MCY2LEK02C"
 };
-
-const app = initializeApp(firebaseConfig);
+  const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
