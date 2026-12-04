@@ -1500,56 +1500,88 @@ window.deleteTournament=deleteTournament;
 
 async function loadPendingMatches(){
   if(!isAdmin)return;
+
   const box=$("pendingMatches");
   if(!box)return;
+
   box.innerHTML="";
 
-  const snap=await getDocs(query(
-    collection(db,"matchSubmissions"),
-    where("status","!=","approved")
-  ));
+  try{
+    const snap=await getDocs(collection(db,"matchSubmissions"));
 
-  if(!snap.size){
-    box.innerHTML="<div class='empty'>No submitted results.</div>";
-    return;
+    let count=0;
+
+    for(const d of snap.docs){
+      const s=d.data();
+
+      if(s.status==="approved")continue;
+
+      const m=await getDoc(doc(db,"matches",d.id));
+      if(!m.exists())continue;
+
+      const match=m.data();
+
+      const div=document.createElement("div");
+      div.className="item";
+
+      div.innerHTML=`
+        <b>${safe(await getPlayerName(match.homeUid))} vs ${safe(await getPlayerName(match.awayUid))}</b>
+        <div class="small">Submitted: ${s.homeScore??"?"} - ${s.awayScore??"?"}</div>
+        <div class="small">Match: ${safe(d.id)}</div>
+        <button data-approve-match="${safe(d.id)}">APPROVE RESULT</button>
+      `;
+
+      box.appendChild(div);
+      count++;
+    }
+
+    if(count===0){
+      box.innerHTML="<div class='empty'>No submitted results.</div>";
+    }
+
+    box.querySelectorAll("[data-approve-match]").forEach(b=>{
+      b.onclick=async()=>{
+        try{
+          const id=b.dataset.approveMatch;
+          const m=await getDoc(doc(db,"matches",id));
+
+          if(!m.exists())return alert("Match missing.");
+
+          currentTournamentId=m.data().tournamentId;
+
+          const t=await getDoc(doc(db,"tournaments",currentTournamentId));
+          if(!t.exists())return alert("Tournament missing.");
+
+          currentTournament={
+            id:currentTournamentId,
+            ...t.data()
+          };
+
+          const ms=await getDocs(query(
+            collection(db,"matches"),
+            where("tournamentId","==",currentTournamentId)
+          ));
+
+          currentTournamentMatches=ms.docs.map(x=>({
+            id:x.id,
+            ...x.data()
+          }));
+
+          await approveMatch(id);
+          await loadPendingMatches();
+
+        }catch(error){
+          alert("Approval error: "+error.message);
+        }
+      };
+    });
+
+  }catch(error){
+    console.error(error);
+    box.innerHTML="<div class='empty'>Error: "+safe(error.message)+"</div>";
   }
-
-  for(const d of snap.docs){
-    const s=d.data();
-    const m=await getDoc(doc(db,"matches",d.id));
-    if(!m.exists())continue;
-    const match=m.data();
-
-    const div=document.createElement("div");
-    div.className="item";
-    div.innerHTML=`
-      <b>${safe(await getPlayerName(match.homeUid))} vs ${safe(await getPlayerName(match.awayUid))}</b>
-      <div class="small">Submitted: ${s.homeScore??"?"} - ${s.awayScore??"?"}</div>
-      <div class="small">Match: ${safe(d.id)}</div>
-      <button data-approve-match="${safe(d.id)}">APPROVE RESULT</button>`;
-    box.appendChild(div);
   }
-
-  box.querySelectorAll("[data-approve-match]").forEach(b=>{
-    b.onclick=async()=>{
-      const id=b.dataset.approveMatch;
-      const m=await getDoc(doc(db,"matches",id));
-      if(!m.exists())return alert("Match missing.");
-      currentTournamentId=m.data().tournamentId;
-      const t=await getDoc(doc(db,"tournaments",currentTournamentId));
-      currentTournament={id:currentTournamentId,...t.data()};
-      const ms=await getDocs(query(
-        collection(db,"matches"),
-        where("tournamentId","==",currentTournamentId)
-      ));
-      currentTournamentMatches=ms.docs.map(x=>({id:x.id,...x.data()}));
-      await approveMatch(id);
-      await loadPendingMatches();
-    };
-  });
-}
-
-/* Replace admin data loader with complete version */
+  cadminace admin data loader with complete version */
 async function loadAdminData(){
   if(!isAdmin)return;
   await loadPending();
