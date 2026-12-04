@@ -2,380 +2,1570 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1020">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090f1e">
 <title>STRIKE FORCE ARENA</title>
+
 <style>
-:root{--bg:#090f1e;--panel:#151f35;--panel2:#0d172a;--gold:#ffc107;--muted:#aab4c8;--line:#33415d;--red:#e05252;--green:#32c48d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fb;font:15px Arial,sans-serif}
-header{padding:22px 14px;text-align:center;background:#121c31;border-bottom:3px solid var(--gold)}
-header h1{margin:0;color:var(--gold);font-size:clamp(23px,5vw,34px)}header p{margin:7px 0 0;color:var(--muted);font-size:12px}
-main{max-width:1150px;margin:auto;padding:12px}.card{background:var(--panel);padding:16px;border-radius:13px;margin:13px 0;border:1px solid #26334c}
-h2,h3{color:var(--gold);margin:0 0 12px}h3{font-size:17px}p{line-height:1.5}
-input,select,textarea{width:100%;padding:12px;margin:5px 0 9px;background:var(--panel2);color:#fff;border:1px solid #485775;border-radius:8px;font-size:14px}
-textarea{min-height:75px}button{padding:11px 14px;margin:4px 3px 4px 0;border:0;border-radius:8px;background:var(--gold);color:#171717;font-weight:bold;cursor:pointer}
-button.secondary{background:#3a4967;color:white}button.danger{background:#a8323c;color:white}button.good{background:#178b68;color:white}button:disabled{opacity:.45;cursor:not-allowed}
-nav{display:flex;flex-wrap:wrap;gap:5px}nav button{flex:1 1 105px}
-.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.stat{background:var(--panel2);padding:13px 6px;border-radius:9px;text-align:center}.stat strong{display:block;color:var(--gold);font-size:22px}.stat small{color:var(--muted);font-size:11px}
-.notice{color:var(--muted);font-size:13px;line-height:1.6}.muted{color:var(--muted);font-size:12px}.tag{color:var(--gold);font-weight:bold}
-.item{background:var(--panel2);padding:13px;border-radius:9px;margin:9px 0;border:1px solid #25334b}.item p{margin:5px 0}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:12px}td,th{padding:9px 7px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--gold);background:#101a2d}
-hr{border:0;border-top:1px solid var(--line);margin:18px 0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#293955;color:#dce5f5;font-size:11px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions{display:flex;flex-wrap:wrap;gap:5px}
-footer{text-align:center;padding:20px;color:#8792a8;font-size:12px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1fr 1fr}}
+:root{
+  --bg:#090f1e;
+  --panel:#151f35;
+  --panel2:#0d172a;
+  --gold:#ffc107;
+  --text:#fff;
+  --muted:#9eabc4;
+  --green:#20c997;
+  --red:#ff5b6e;
+  --border:#293752;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  background:linear-gradient(135deg,#17294b,#090f1e);
+  padding:17px 14px;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;
+}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:19px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.header-sub{font-size:10px;color:var(--muted);margin-top:4px}
+button{
+  border:0;border-radius:9px;padding:11px 14px;
+  background:var(--gold);color:#111;font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-dark{background:#263653;color:#fff}
+.btn-green{background:var(--green);color:#06251d}
+.btn-red{background:var(--red);color:#fff}
+main{max-width:1000px;margin:auto;padding:14px}
+.welcome{
+  background:linear-gradient(135deg,#1c3154,#111a2d);
+  padding:18px;border:1px solid var(--border);
+  border-radius:15px;margin-bottom:16px;
+}
+.welcome h2{margin:0 0 7px;font-size:20px}
+.welcome p{margin:0;color:var(--muted);font-size:13px}
+.section-title{
+  font-size:16px;font-weight:800;margin:20px 0 12px;
+  color:var(--gold);
+}
+.feature-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+.feature-card{
+  min-height:112px;background:var(--panel);
+  border:1px solid var(--border);border-radius:13px;
+  padding:15px 12px;text-align:left;color:white;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.feature-card:active{transform:scale(.98)}
+.feature-icon{font-size:25px;margin-bottom:10px}
+.feature-name{font-size:13px;font-weight:900;letter-spacing:.4px}
+.feature-desc{font-size:10px;color:var(--muted);margin-top:5px}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:15px;margin-bottom:13px;
+}
+.page{display:none}
+.page.active{display:block}
+input,select,textarea{
+  width:100%;padding:12px;margin:6px 0 12px;
+  border-radius:8px;border:1px solid var(--border);
+  background:var(--panel2);color:white;font-size:14px;
+}
+label{font-size:12px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.action-row button{flex:1}
+.item{
+  background:var(--panel2);border:1px solid var(--border);
+  padding:13px;border-radius:10px;margin:9px 0;
+}
+.item-title{font-weight:bold;font-size:14px}
+.small{font-size:11px;color:var(--muted);margin-top:5px}
+.badge{
+  display:inline-block;padding:4px 8px;border-radius:20px;
+  font-size:10px;font-weight:bold;background:#263653;color:#fff;
+}
+.badge.pending{background:#58451b;color:#ffda70}
+.badge.approved{background:#124b3c;color:#71f0c6}
+.badge.rejected{background:#542632;color:#ff9aa8}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:580px}
+th,td{padding:9px 7px;border-bottom:1px solid var(--border);text-align:center}
+th{color:var(--gold);background:#101a2e}
+.table-wrap{overflow-x:auto;border-radius:9px}
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:15px 0}
+.hidden{display:none!important}
+.auth-box{max-width:440px;margin:30px auto}
+.notice{padding:12px;background:#202d46;border-radius:9px;margin:8px 0;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
+@media(min-width:700px){
+  .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  main{padding:22px}
+}
 </style>
 </head>
+
 <body>
-<header><h1>STRIKE FORCE ARENA</h1><p>STRIKE FORCE E FOOTBALL COMMUNITY</p><p>OFFICIAL PLAYER &amp; TOURNAMENT SYSTEM</p></header>
+
+<header>
+  <div class="header-row">
+    <div>
+      <div class="logo">⚡ STRIKE FORCE ARENA</div>
+      <div class="header-sub">E FOOTBALL TOURNAMENT PLATFORM</div>
+    </div>
+    <button id="logoutBtn" class="btn-dark hidden" onclick="logout()">LOGOUT</button>
+  </div>
+</header>
+
 <main>
-<section id="auth" class="card">
-<h2>PLAYER ACCOUNT</h2>
-<div id="registerBox">
-<h3>New Player Registration</h3>
-<input id="regName" placeholder="Player Name" autocomplete="name">
-<input id="regGame" placeholder="eFootball User ID">
-<input id="regWhatsApp" placeholder="WhatsApp Number (optional)">
-<input id="regCountry" placeholder="Country">
-<input id="regEmail" type="email" placeholder="Email Address" autocomplete="email">
-<input id="regPassword" type="password" placeholder="Password (minimum 6 characters)" autocomplete="new-password">
-<button onclick="registerPlayer()">REGISTER</button><button class="secondary" onclick="showLogin()">Already registered? Login</button>
-</div>
-<div id="loginBox" class="hidden"><h3>Player Login</h3>
-<input id="loginEmail" type="email" placeholder="Email Address"><input id="loginPassword" type="password" placeholder="Password">
-<button onclick="loginPlayer()">LOGIN</button><button class="secondary" onclick="showRegister()">Create Account</button></div>
-<p id="authMessage" class="notice" aria-live="polite"></p>
+
+<!-- AUTHENTICATION -->
+<section id="authSection">
+  <div class="panel auth-box">
+    <h2 style="color:var(--gold)">Welcome to Arena</h2>
+    <div class="action-row">
+      <button onclick="showAuthForm('login')">LOGIN</button>
+      <button class="btn-dark" onclick="showAuthForm('register')">REGISTER</button>
+    </div>
+
+    <div id="loginForm">
+      <h3>Player Login</h3>
+      <label>Email</label>
+      <input id="loginEmail" type="email" placeholder="Enter email">
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter password">
+      <button onclick="login()" style="width:100%">LOGIN</button>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <h3>Create Player Account</h3>
+      <label>Player Name</label>
+      <input id="regName" placeholder="Player name">
+      <label>Email</label>
+      <input id="regEmail" type="email" placeholder="Email">
+      <label>Password</label>
+      <input id="regPassword" type="password" placeholder="Password">
+      <label>eFootball User ID</label>
+      <input id="regGameId" placeholder="eFootball User ID">
+      <label>WhatsApp Number</label>
+      <input id="regWhatsapp" placeholder="WhatsApp number">
+      <label>Country</label>
+      <input id="regCountry" value="Bangladesh">
+      <button onclick="register()" style="width:100%">CREATE ACCOUNT</button>
+    </div>
+    <p id="authMessage" class="small"></p>
+  </div>
 </section>
 
-<section id="dashboard" class="hidden">
-<div class="card"><p id="welcome" class="tag"></p><nav>
-<button onclick="showPage('home')">HOME</button><button onclick="showPage('profile')">PROFILE</button><button onclick="showPage('ranking')">RANKING</button>
-<button onclick="showPage('tournaments')">TOURNAMENTS</button><button onclick="showPage('fixtures')">FIXTURES</button><button onclick="showPage('results')">RESULTS</button>
-<button onclick="showPage('auction')">AUCTION</button><button onclick="showPage('coop')">CO-OP</button><button onclick="showPage('clubs')">CLUBS</button>
-<button onclick="showPage('ballon')">BALLON D'OR</button><button onclick="showPage('notices')">NOTICES</button>
-<button id="adminNav" class="hidden" onclick="showPage('admin')">ADMIN</button><button class="secondary" onclick="logout()">LOGOUT</button>
-</nav></div>
-<div id="home" class="card"><h2>WELCOME TO STRIKE FORCE ARENA</h2><p class="notice">Compete • Perform • Earn Your Rank</p>
-<div class="grid"><div class="stat"><strong id="homeRank">-</strong><small>YOUR RANK</small></div><div class="stat"><strong id="homePoints">0</strong><small>POINTS</small></div><div class="stat"><strong id="homeMatches">0</strong><small>MATCHES</small></div><div class="stat"><strong id="homeWin">0%</strong><small>WIN RATE</small></div></div><div id="homeNotices"></div></div>
-<div id="profile" class="card hidden"><h2>PLAYER PROFILE</h2><h3 id="playerName"></h3><p id="playerUniqueId" class="tag"></p><p id="playerDetails" class="notice"></p><h3>PERFORMANCE</h3><div id="statsGrid" class="grid"></div></div>
-<div id="ranking" class="card hidden"><h2>GLOBAL PLAYER RANKING</h2><p class="notice">Ranking order: Points → Goal Difference → Goals For. Win 3 • Draw 1 • Loss 0.</p><div class="table-wrap"><table><thead><tr><th>RANK</th><th>PLAYER</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>WIN%</th><th>PTS</th><th>GF</th><th>GA</th><th>GD</th><th>AIS</th></tr></thead><tbody id="rankingRows"></tbody></table></div></div>
-<div id="tournaments" class="card hidden"><h2>TOURNAMENTS</h2><p class="notice">Solo • Knockout • Co-op • Division • Auction • League • Club</p><div id="tournamentList"></div></div>
-<div id="fixtures" class="card hidden"><h2>FIXTURES &amp; MATCHES</h2><div id="fixtureList"></div></div>
-<div id="results" class="card hidden"><h2>SUBMIT MATCH RESULT</h2><p class="notice">Both players must submit the same score from their own perspective. Admin approves only when both submissions match.</p>
-<select id="resultMatch"><option value="">Choose your scheduled match</option></select><div class="two"><input id="myScore" type="number" min="0" step="1" placeholder="Your goals"><input id="opponentScore" type="number" min="0" step="1" placeholder="Opponent goals"></div>
-<textarea id="resultNote" placeholder="Optional note"></textarea><button onclick="submitResult()">SUBMIT SCORE</button><p id="resultMessage" class="notice"></p><h3>My Submissions</h3><div id="mySubmissions"></div></div>
-<div id="auction" class="card hidden"><h2>AUCTION DRAFT</h2><p class="notice">Admin-managed player pool. Draft points are virtual and have no cash value.</p><div id="auctionList"></div></div>
-<div id="coop" class="card hidden"><h2>CO-OP TEAMS</h2><div id="coopList"></div></div>
-<div id="clubs" class="card hidden"><h2>PERMANENT CLUB SYSTEM</h2><div id="clubList"></div></div>
-<div id="ballon" class="card hidden"><h2>MONTHLY BALLON D'OR</h2><p class="notice">Top performers are calculated from approved match statistics. Admin confirms the official winner.</p><div id="ballonList"></div><h3>HALL OF FAME</h3><div id="hallList"></div></div>
-<div id="notices" class="card hidden"><h2>COMMUNITY NOTICES</h2><div id="noticeList"></div></div>
+<!-- MAIN APPLICATION -->
+<section id="appSection" class="hidden">
 
-<div id="admin" class="card hidden"><h2>ADMIN CONTROL PANEL</h2><p class="notice">Admin access is controlled by the role field in Firestore users/{your UID}. Only trusted admins should receive this role.</p>
-<h3>Create Tournament</h3><input id="tName" placeholder="Tournament Name">
-<select id="tType"><option>Solo</option><option>Knockout</option><option>Co-op</option><option>Division</option><option>Auction</option><option>League</option><option>Club</option></select>
-<div class="two"><input id="tSlots" type="number" min="2" max="32" placeholder="Maximum player slots (max 32 for auto fixtures)"><input id="tDeadline" type="datetime-local"></div>
-<textarea id="tFormat" placeholder="Rules / game settings / notice"></textarea><button onclick="createTournament()">CREATE TOURNAMENT</button><p id="tMessage" class="notice"></p>
-<hr>
-<h3>TOURNAMENT FIXTURE CONTROL</h3>
+  <div id="homePage" class="page active">
+    <div class="welcome">
+      <h2>WELCOME, <span id="homePlayerName">PLAYER</span>!</h2>
+      <p>Compete • Win • Build Your Legacy</p>
+    </div>
 
-<select id="fixtureTournament">
-<option value="">Choose tournament</option>
-</select>
+    <div class="section-title">ARENA FEATURES</div>
+    <div class="feature-grid">
+      <button class="feature-card" onclick="showPage('tournaments')">
+        <span class="feature-icon">🏆</span>
+        <span><span class="feature-name">TOURNAMENTS</span><span class="feature-desc">Join and explore competitions</span></span>
+      </button>
 
-<select id="fixtureGroupCount">
-<option value="2">2 Groups</option>
-<option value="3">3 Groups</option>
-<option value="4" selected>4 Groups</option>
-<option value="5">5 Groups</option>
-<option value="6">6 Groups</option>
-<option value="8">8 Groups</option>
-</select>
+      <button class="feature-card" onclick="showPage('ranking')">
+        <span class="feature-icon">🌍</span>
+        <span><span class="feature-name">GLOBAL RANKING</span><span class="feature-desc">All tournament player stats</span></span>
+      </button>
 
-<p class="muted">
-Single & Auction: Automatic Group + Round Robin.
-Club: Admin Custom Group Setup.
-Knockout: Direct Knockout Fixtures.
-Co-op: Existing System.
-</p>
+      <button class="feature-card" onclick="showPage('ballondor')">
+        <span class="feature-icon">🥇</span>
+        <span><span class="feature-name">BALLON D’OR</span><span class="feature-desc">Top 5 and Hall of Fame</span></span>
+      </button>
 
-<button onclick="generateFixtures()">GENERATE FIXTURES</button>
-<p id="generateMessage" class="notice"></p>
- <hr>
-<h3>TOURNAMENT APPROVAL</h3>
-<div id="tournamentApprovalList"></div>
- <hr>
-<h3>TOURNAMENT MANAGEMENT</h3>
-<div id="tournamentManageList"></div>
-<hr><h3>Create Manual Fixture</h3><select id="manualTournament"><option value="">Choose tournament</option></select><input id="fixtureTitle" placeholder="Match title"><div class="two"><input id="homeUid" placeholder="Home Player UID"><input id="awayUid" placeholder="Away Player UID"></div><div class="two"><input id="homeName" placeholder="Home player/team name"><input id="awayName" placeholder="Away player/team name"></div><button onclick="createFixture()">CREATE FIXTURE</button><p id="fMessage" class="notice"></p>
-<hr><h3>Result Review</h3><div id="pendingList"></div>
-<hr><h3>Auction Management</h3><input id="auctionName" placeholder="Auction / Draft Name"><button onclick="createAuction()">CREATE AUCTION</button><p id="auctionAdminMessage" class="notice"></p>
-<select id="auctionSelect"><option value="">Choose auction</option></select><select id="auctionPlayerSelect"><option value="">Choose registered player</option></select><input id="auctionBasePrice" type="number" min="0" placeholder="Base virtual points"><button onclick="addAuctionPlayer()">ADD TO POOL</button>
-<select id="auctionSaleSelect"><option value="">Choose available player</option></select><input id="auctionTeamName" placeholder="Winning team / club"><input id="auctionSoldPrice" type="number" min="0" placeholder="Final virtual points"><button onclick="sellAuctionPlayer()">MARK SOLD</button><button class="secondary" onclick="markUnsold()">MARK UNSOLD</button>
-<hr><h3>Create Co-op Team</h3><input id="coopTeamName" placeholder="Team name"><select id="coopPlayerOne"><option value="">Choose player 1</option></select><select id="coopPlayerTwo"><option value="">Choose player 2</option></select><button onclick="createCoopTeam()">CREATE CO-OP TEAM</button><p id="coopAdminMessage" class="notice"></p>
-<hr><h3>Create Permanent Club</h3><input id="clubName" placeholder="Club name"><input id="clubCaptain" placeholder="Captain Player UID"><textarea id="clubDescription" placeholder="Club details (optional)"></textarea><button onclick="createClub()">CREATE CLUB</button><p id="clubMessage" class="notice"></p>
-<hr><h3>Confirm Ballon d'Or Winner</h3><input id="winnerMonth" placeholder="Month e.g. December 2026"><input id="winnerUid" placeholder="Winner Player UID"><input id="winnerReason" placeholder="Achievement / reason"><button onclick="confirmWinner()">CONFIRM WINNER</button><p id="winnerMessage" class="notice"></p>
-<hr><h3>Publish Notice</h3><input id="noticeTitle" placeholder="Notice title"><textarea id="noticeBody" placeholder="Notice details"></textarea><button onclick="publishNotice()">PUBLISH NOTICE</button><p id="noticeMessage" class="notice"></p>
-</div>
+      <button class="feature-card" onclick="showPage('auction')">
+        <span class="feature-icon">🔨</span>
+        <span><span class="feature-name">AUCTION</span><span class="feature-desc">Auction draft and squads</span></span>
+      </button>
+
+      <button class="feature-card" onclick="showPage('coop')">
+        <span class="feature-icon">🤝</span>
+        <span><span class="feature-name">CO-OP</span><span class="feature-desc">Co-op teams and matches</span></span>
+      </button>
+
+      <button class="feature-card" onclick="showPage('clubs')">
+        <span class="feature-icon">🛡️</span>
+        <span><span class="feature-name">CLUBS</span><span class="feature-desc">Permanent club system</span></span>
+      </button>
+
+      <button class="feature-card" onclick="showPage('profile')">
+        <span class="feature-icon">👤</span>
+        <span><span class="feature-name">MY PROFILE</span><span class="feature-desc">Account and performance</span></span>
+      </button>
+
+      <button class="feature-card" onclick="showPage('notices')">
+        <span class="feature-icon">📢</span>
+        <span><span class="feature-name">NOTICES</span><span class="feature-desc">Arena announcements</span></span>
+      </button>
+
+      <button id="adminFeatureCard" class="feature-card hidden" onclick="showPage('admin')">
+        <span class="feature-icon">⚙️</span>
+        <span><span class="feature-name">ADMIN PANEL</span><span class="feature-desc">Manage the arena</span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TOURNAMENTS -->
+  <div id="tournamentsPage" class="page">
+    <div class="section-title">🏆 TOURNAMENTS</div>
+    <div id="tournamentList"></div>
+    <button class="btn-dark" onclick="showPage('home')">BACK HOME</button>
+  </div>
+
+  <!-- TOURNAMENT DETAILS -->
+  <div id="tournamentDetailPage" class="page">
+    <div class="section-title" id="detailTournamentTitle">TOURNAMENT DETAILS</div>
+    <div id="detailTournamentInfo" class="panel"></div>
+
+    <div class="action-row">
+      <button onclick="showTournamentTab('fixtures')">FIXTURES</button>
+      <button onclick="showTournamentTab('table')">POINTS TABLE</button>
+      <button onclick="showTournamentTab('ranking')">GROUP RANKING</button>
+      <button onclick="showTournamentTab('results')">RESULTS</button>
+    </div>
+
+    <div id="tournamentFixturesTab" class="panel"></div>
+    <div id="tournamentTableTab" class="panel hidden"></div>
+    <div id="tournamentRankingTab" class="panel hidden"></div>
+    <div id="tournamentResultsTab" class="panel hidden"></div>
+
+    <button class="btn-dark" onclick="showPage('tournaments')">BACK TO TOURNAMENTS</button>
+  </div>
+
+  <!-- GLOBAL RANKING -->
+  <div id="rankingPage" class="page">
+    <div class="section-title">🌍 GLOBAL PLAYER RANKING</div>
+    <div id="globalRankingTable" class="panel"></div>
+    <button class="btn-dark" onclick="showPage('home')">BACK HOME</button>
+  </div>
+
+  <!-- BALLON D'OR -->
+  <div id="ballondorPage" class="page">
+    <div class="section-title">🥇 BALLON D’OR</div>
+    <div id="ballonTopFive" class="panel"></div>
+    <div id="ballonWinner" class="panel"></div>
+    <div class="section-title">HALL OF FAME</div>
+    <div id="ballonHallOfFame" class="panel"></div>
+    <button class="btn-dark" onclick="showPage('home')">BACK HOME</button>
+  </div>
+
+  <!-- AUCTION -->
+  <div id="auctionPage" class="page">
+    <div class="section-title">🔨 AUCTION DRAFT</div>
+    <div id="auctionContent" class="panel"></div>
+    <button class="btn-dark" onclick="showPage('home')">BACK HOME</button>
+  </div>
+
+  <!-- CO-OP -->
+  <div id="coopPage" class="page">
+    <div class="section-title">🤝 CO-OP SYSTEM</div>
+    <div id="coopContent" class="panel"></div>
+    <button class="btn-dark" onclick="showPage('home')">BACK HOME</button>
+  </div>
+
+  <!-- CLUBS -->
+  <div id="clubsPage" class="page">
+    <div class="section-title">🛡️ PERMANENT CLUBS</div>
+    <div id="clubsContent" class="panel"></div>
+    <button class="btn-dark" onclick="showPage('home')">BACK HOME</button>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="profilePage" class="page">
+    <div class="section-title">👤 MY PROFILE</div>
+    <div id="profileContent" class="panel"></div>
+    <button class="btn-dark" onclick="showPage('home')">BACK HOME</button>
+  </div>
+
+  <!-- NOTICES -->
+  <div id="noticesPage" class="page">
+    <div class="section-title">📢 NOTICES</div>
+    <div id="noticeList"></div>
+    <button class="btn-dark" onclick="showPage('home')">BACK HOME</button>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="adminPage" class="page">
+    <div class="section-title">⚙️ ADMIN CONTROL PANEL</div>
+
+    <div class="panel">
+      <h3>Create Tournament</h3>
+      <label>Tournament Name</label>
+      <input id="newTournamentName" placeholder="Tournament name">
+
+      <label>Tournament Type</label>
+      <select id="newTournamentType">
+        <option value="Single">Single</option>
+        <option value="Auction">Auction</option>
+        <option value="Club">Club</option>
+        <option value="Knockout">Knockout</option>
+        <option value="Co-op">Co-op</option>
+        <option value="Division">Division</option>
+        <option value="League">League</option>
+      </select>
+
+      <div class="form-grid">
+        <div>
+          <label>Player Slots</label>
+          <input id="newTournamentSlots" type="number" min="2" placeholder="16">
+        </div>
+        <div>
+          <label>Group Count</label>
+          <input id="newTournamentGroups" type="number" min="1" value="4">
+        </div>
+      </div>
+
+      <label>Rules / Description</label>
+      <textarea id="newTournamentRules" rows="3" placeholder="Tournament rules"></textarea>
+      <button onclick="createTournament()" style="width:100%">CREATE TOURNAMENT</button>
+    </div>
+
+    <div class="panel">
+      <h3>Tournament Management</h3>
+      <div id="adminTournamentList"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Pending Player Registrations</h3>
+      <div id="pendingRegistrations"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Fixture Management</h3>
+      <label>Select Tournament</label>
+      <select id="fixtureTournament"></select>
+      <label>Number of Groups</label>
+      <input id="fixtureGroupCount" type="number" min="1" value="4">
+      <button onclick="generateFixtures()" style="width:100%">GENERATE FIXTURES</button>
+      <hr>
+      <h4>Manual Fixture</h4>
+      <label>Home Player UID</label>
+      <input id="manualHomeUid" placeholder="Player UID">
+      <label>Away Player UID</label>
+      <input id="manualAwayUid" placeholder="Player UID">
+      <label>Group</label>
+      <input id="manualFixtureGroup" placeholder="A">
+      <button onclick="createFixture()" style="width:100%">CREATE MANUAL FIXTURE</button>
+    </div>
+
+    <div class="panel">
+      <h3>Pending Match Results</h3>
+      <div id="pendingMatches"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Publish Notice</h3>
+      <input id="noticeTitle" placeholder="Notice title">
+      <textarea id="noticeText" rows="3" placeholder="Notice details"></textarea>
+      <button onclick="publishNotice()" style="width:100%">PUBLISH NOTICE</button>
+    </div>
+
+    <button class="btn-dark" onclick="showPage('home')">BACK HOME</button>
+  </div>
+
 </section>
 </main>
-<footer>STRIKE FORCE E FOOTBALL COMMUNITY<br>TOURNAMENT ADMIN: MD RAHAT</footer>
 
+<footer>STRIKE FORCE ARENA • E FOOTBALL COMMUNITY</footer>
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
- import{getFirestore,doc,setDoc,getDoc,collection,getDocs,addDoc,query,where,serverTimestamp,runTransaction,writeBatch,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyDTV9Qfp-BkiDVDAsnZJlHDG2l8-kVWcio",
- authDomain:"strike-force-43ced.firebaseapp.com",
- projectId:"strike-force-43ced",
- storageBucket:"strike-force-43ced.firebasestorage.app",
- messagingSenderId:"319265959532",
- appId:"1:319265959532:web:69d95c8ed11b7b564df249",
- measurementId:"G-MCY2LEK02C"
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore, collection, doc, setDoc, getDoc, getDocs,
+  addDoc, updateDoc, deleteDoc, query, where, orderBy,
+  serverTimestamp, writeBatch
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* তোমার পুরোনো index.html থেকে আসল firebaseConfig এখানে বসাও */
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_EXISTING_API_KEY",
+  authDomain: "strike-force-43ced.firebaseapp.com",
+  projectId: "strike-force-43ced",
+  storageBucket: "strike-force-43ced.firebasestorage.app",
+  messagingSenderId: "PASTE_YOUR_EXISTING_SENDER_ID",
+  appId: "PASTE_YOUR_EXISTING_APP_ID"
 };
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let currentUser=null,currentProfile=null;
-const $=id=>document.getElementById(id),msg=(id,t)=>{if($(id))$(id).textContent=t;};
-const isAdmin=()=>currentProfile?.role==="admin";
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const statsRef=uid=>doc(db,"playerStats",uid);
-window.showLogin=()=>{$("registerBox").classList.add("hidden");$("loginBox").classList.remove("hidden");msg("authMessage","");};
-window.showRegister=()=>{$("loginBox").classList.add("hidden");$("registerBox").classList.remove("hidden");msg("authMessage","");};
-window.registerPlayer=async()=>{
- const name=$("regName").value.trim(),game=$("regGame").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
- if(!name||!game||!email||password.length<6){msg("authMessage","Player name, eFootball User ID, email and password (6+ characters) are required.");return;}
- try{msg("authMessage","Creating account...");const c=await createUserWithEmailAndPassword(auth,email,password),uid=c.user.uid;
- const p={name,email,efootballUserId:game,whatsapp:$("regWhatsApp").value.trim(),country:$("regCountry").value.trim(),uniquePlayerId:"SF"+uid.slice(0,8).toUpperCase(),role:"player",createdAt:new Date().toISOString()};
- await setDoc(doc(db,"users",uid),p);await setDoc(doc(db,"publicPlayers",uid),{name,efootballUserId:game,country:p.country,uniquePlayerId:p.uniquePlayerId,createdAt:p.createdAt});
- msg("authMessage","Registration successful.");}catch(e){console.error(e);msg("authMessage",friendlyError(e));}
-};
-window.loginPlayer=async()=>{try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);}catch(e){msg("authMessage",friendlyError(e));}};
-window.logout=async()=>signOut(auth);
-function friendlyError(e){const map={"auth/email-already-in-use":"This email is already registered.","auth/invalid-email":"Invalid email address.","auth/weak-password":"Password is too weak.","auth/invalid-credential":"Email or password is incorrect.","permission-denied":"Firestore permission denied. Check the Firestore Rules."};return map[e.code]||e.message||"Something went wrong.";}
-window.showPage=async page=>{
- if(page==="admin"&&!isAdmin())return;
- ["home","profile","ranking","tournaments","fixtures","results","auction","coop","clubs","ballon","notices","admin"].forEach(x=>$(x).classList.toggle("hidden",x!==page));
- try{const jobs={profile:loadProfile,ranking:loadRanking,tournaments:loadTournaments,fixtures:loadFixtures,results:loadResultTools,auction:loadAuction,coop:loadCoop,clubs:loadClubs,ballon:loadBallon,notices:loadNotices,admin:loadAdminData};if(jobs[page])await jobs[page]();}catch(e){console.error(e);}
-};
-function statCard(label,value){const d=document.createElement("div");d.className="stat";const s=document.createElement("strong"),t=document.createElement("small");s.textContent=value??0;t.textContent=label;d.append(s,t);return d;}
-async function getStats(uid){const s=await getDoc(statsRef(uid));return s.exists()?s.data():{};}
-function sortStats(a,b){return ((+b.PTS||0)-(+a.PTS||0))||((+b.GF||0)-(+b.GA||0)-((+a.GF||0)-(+a.GA||0)))||((+b.GF||0)-(+a.GF||0));}
-async function loadProfile(){const p=currentProfile||{},s=await getStats(currentUser.uid),mp=+s.MP||0,w=+s.W||0,d=+s.D||0;
- $("playerName").textContent=p.name||"Player";$("playerUniqueId").textContent="PLAYER ID: "+(p.uniquePlayerId||"-");
- $("playerDetails").textContent=`eFootball User ID: ${p.efootballUserId||"-"} | WhatsApp: ${p.whatsapp||"-"} | Country: ${p.country||"-"}`;
- $("statsGrid").replaceChildren(...[statCard("MATCHES",mp),statCard("WINS",w),statCard("DRAWS",d),statCard("LOSSES",s.L||0),statCard("WIN RATE",mp?(w/mp*100).toFixed(1)+"%":"0%"),statCard("POINTS",s.PTS??w*3+d),statCard("GF",s.GF||0),statCard("GA",s.GA||0),statCard("GD",(s.GF||0)-(s.GA||0)),statCard("AIS",s.AIS||0)]);
- const all=await getDocs(collection(db,"playerStats")),list=all.docs.map(x=>({uid:x.id,...x.data()})).sort(sortStats),rank=list.findIndex(x=>x.uid===currentUser.uid);
- $("homeRank").textContent=rank<0?"-":"#"+(rank+1);$("homePoints").textContent=s.PTS??w*3+d;$("homeMatches").textContent=mp;$("homeWin").textContent=mp?(w/mp*100).toFixed(1)+"%":"0%";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let currentProfile = null;
+let currentTournamentId = null;
+let currentTournament = null;
+let currentTournamentMatches = [];
+let allTournaments = [];
+let allPlayers = [];
+let allMatches = [];
+let isAdmin = false;
+
+const $ = id => document.getElementById(id);
+
+function message(text, element="authMessage"){
+  const el = $(element);
+  if(el) el.textContent = text;
 }
-async function loadRanking(){const [ss,ps]=await Promise.all([getDocs(collection(db,"playerStats")),getDocs(collection(db,"publicPlayers"))]);const names={};ps.forEach(x=>names[x.id]=x.data().name||"Player");
- const rows=ss.docs.map(x=>({uid:x.id,...x.data(),name:names[x.id]||"Player"})).sort(sortStats);const body=$("rankingRows");body.replaceChildren();
- if(!rows.length){body.innerHTML="<tr><td colspan='12'>No ranking data yet.</td></tr>";return;}
- rows.forEach((p,i)=>{const mp=+p.MP||0,w=+p.W||0,d=+p.D||0,gf=+p.GF||0,ga=+p.GA||0;const vals=[i+1,p.name,mp,w,d,p.L||0,mp?(w/mp*100).toFixed(1)+"%":"0%",p.PTS??w*3+d,gf,ga,gf-ga,p.AIS||0];const tr=document.createElement("tr");vals.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});body.append(tr);});
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
-async function loadTournaments(){const snap=await getDocs(collection(db,"tournaments")),box=$("tournamentList");box.replaceChildren();if(snap.empty){box.textContent="No tournaments announced yet.";return;}
- for(const d of snap.docs){const t=d.data(),regs=await getDocs(query(collection(db,"tournamentRegistrations"),where("tournamentId","==",d.id))),joined=regs.docs.some(r=>r.data().playerUid===currentUser.uid),full=t.maxPlayers>0&&regs.size>=t.maxPlayers,deadline=t.deadline?new Date(t.deadline).getTime()<Date.now():false,open=(t.status||"Open")==="Open"&&!full&&!deadline;
- const el=document.createElement("div");el.className="item";const p=document.createElement("p");p.className="tag";p.textContent=`${t.name||"Tournament"} • ${t.type||""}`;const desc=document.createElement("p");desc.textContent=t.format||"Rules not added.";const info=document.createElement("p");info.className="muted";info.textContent=`Players: ${regs.size}/${t.maxPlayers||"Unlimited"} • Deadline: ${t.deadline||"Not set"} • Status: ${open?"OPEN":(t.status||"Closed")}`;
- el.append(p,desc,info);if(joined){const b=document.createElement("span");b.className="pill";b.textContent="REGISTERED";el.append(b);}else if(open){const b=document.createElement("button");b.textContent="JOIN TOURNAMENT";b.onclick=()=>joinTournament(d.id,t);el.append(b);}else{const b=document.createElement("span");b.className="pill";b.textContent="REGISTRATION CLOSED";el.append(b);}
- const standings=document.createElement("button");standings.className="secondary";standings.textContent="VIEW STANDINGS";standings.onclick=()=>viewTournamentStandings(d.id,t.name);el.append(standings);
- box.append(el);
- }}
-window.joinTournament=async(id,t)=>{try{if((t.status||"Open")!=="Open")throw Error("Registration is closed.");if(t.deadline&&new Date(t.deadline).getTime()<Date.now())throw Error("Registration deadline has passed.");
- const regs=await getDocs(query(collection(db,"tournamentRegistrations"),where("tournamentId","==",id)));if(t.maxPlayers>0&&regs.size>=t.maxPlayers)throw Error("All slots are full.");if(regs.docs.some(x=>x.data().playerUid===currentUser.uid))throw Error("You are already registered.");
- await setDoc(doc(db,"tournamentRegistrations",id+"_"+currentUser.uid),{tournamentId:id,playerUid:currentUser.uid,playerName:currentProfile.name||"Player",createdAt:serverTimestamp()});alert("Tournament registration successful.");await loadTournaments();
- }catch(e){alert(friendlyError(e));}};
-window.viewTournamentStandings=async(id,name)=>{const ms=await getDocs(query(collection(db,"matches"),where("tournamentId","==",id)));const table={};ms.forEach(d=>{const m=d.data();if(m.status!=="completed")return;for(const [uid,n] of [[m.homeUid,m.homeName],[m.awayUid,m.awayName]])if(uid&&!table[uid])table[uid]={uid,name:n,MP:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0};if(!m.homeUid||!m.awayUid)return;const h=table[m.homeUid],a=table[m.awayUid],hs=+m.homeScore,as=+m.awayScore;h.MP++;a.MP++;h.GF+=hs;h.GA+=as;a.GF+=as;a.GA+=hs;if(hs>as){h.W++;h.PTS+=3;a.L++;}else if(hs<as){a.W++;a.PTS+=3;h.L++;}else{h.D++;a.D++;h.PTS++;a.PTS++;}});
- const arr=Object.values(table).sort((a,b)=>b.PTS-a.PTS||((b.GF-b.GA)-(a.GF-a.GA))||b.GF-a.GF);let out=`STANDINGS — ${name}\n`;arr.forEach((p,i)=>out+=`${i+1}. ${p.name}: MP ${p.MP}, W ${p.W}, D ${p.D}, L ${p.L}, PTS ${p.PTS}, GD ${p.GF-p.GA}\n`);alert(out||"No completed matches yet.");};
-async function loadFixtures(){const snap=await getDocs(collection(db,"matches")),box=$("fixtureList"),sel=$("resultMatch");box.replaceChildren();sel.innerHTML='<option value="">Choose your scheduled match</option>';
- snap.forEach(d=>{const m=d.data(),el=document.createElement("div");el.className="item";const p=document.createElement("p");p.className="tag";p.textContent=`${m.title||"Match"} — ${m.tournamentName||"Tournament"}`;const teams=document.createElement("p");teams.textContent=`${m.homeName||"Home"} vs ${m.awayName||"Away"}`;const s=document.createElement("p");s.className="muted";s.textContent=`Status: ${String(m.status||"scheduled").toUpperCase()}${m.status==="completed"?` • ${m.homeScore}-${m.awayScore}`:""}`;el.append(p,teams,s);box.append(el);
- if(m.status==="scheduled"&&(m.playerUids||[]).includes(currentUser.uid)){const o=document.createElement("option");o.value=d.id;o.textContent=`${m.title}: ${m.homeName} vs ${m.awayName}`;sel.append(o);}});
- if(snap.empty)box.textContent="No fixtures yet.";}
-window.submitResult=async()=>{const id=$("resultMatch").value,a=Number($("myScore").value),b=Number($("opponentScore").value);if(!id){msg("resultMessage","Choose a match.");return;}if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0){msg("resultMessage","Enter valid non-negative whole-number scores.");return;}
- try{const ms=await getDoc(doc(db,"matches",id));if(!ms.exists())throw Error("Match not found.");const m=ms.data();if(m.status!=="scheduled"||!(m.playerUids||[]).includes(currentUser.uid))throw Error("This match is not available for your account.");
- const sid=id+"_"+currentUser.uid,old=await getDoc(doc(db,"matchSubmissions",sid));if(old.exists())throw Error("You have already submitted a score for this match.");
- await setDoc(doc(db,"matchSubmissions",sid),{matchId:id,playerUid:currentUser.uid,scoreA:a,scoreB:b,note:$("resultNote").value.trim(),status:"pending",createdAt:serverTimestamp()});
- msg("resultMessage","Score submitted. Waiting for the opponent's score and admin review.");await loadMySubmissions();
- }catch(e){msg("resultMessage",friendlyError(e));}};
-async function loadResultTools(){await loadFixtures();await loadMySubmissions();}
-async function loadMySubmissions(){const s=await getDocs(query(collection(db,"matchSubmissions"),where("playerUid","==",currentUser.uid))),box=$("mySubmissions");box.replaceChildren();s.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.textContent=`Match ${x.matchId}: ${x.scoreA}-${x.scoreB} • ${String(x.status).toUpperCase()}`;box.append(el);});if(s.empty)box.textContent="No submissions yet.";}
-window.createTournament=async()=>{
-  if(!isAdmin()) return;
 
-  const name=$("tName").value.trim();
-  const slots=Number($("tSlots").value)||0;
+function showAuthForm(type){
+  $("loginForm").classList.toggle("hidden",type!=="login");
+  $("registerForm").classList.toggle("hidden",type!=="register");
+  message("");
+}
+window.showAuthForm = showAuthForm;
 
-  if(!name){
-    msg("tMessage","Enter tournament name.");
-    return;
-  }
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const page = $(name+"Page");
+  if(page) page.classList.add("active");
 
-  if(slots<0||slots>32){
-    msg("tMessage","Slot limit is 0–32.");
+  if(name==="home") loadHome();
+  if(name==="tournaments") loadTournaments();
+  if(name==="ranking") loadGlobalRanking();
+  if(name==="ballondor") loadBallonDor();
+  if(name==="auction") loadAuction();
+  if(name==="coop") loadCoop();
+  if(name==="clubs") loadClubs();
+  if(name==="profile") loadProfile();
+  if(name==="notices") loadNotices();
+  if(name==="admin" && isAdmin) loadAdminData();
+}
+window.showPage = showPage;
+
+async function register(){
+  const name=$("regName").value.trim();
+  const email=$("regEmail").value.trim();
+  const password=$("regPassword").value;
+  const gameId=$("regGameId").value.trim();
+  const whatsapp=$("regWhatsapp").value.trim();
+  const country=$("regCountry").value.trim();
+
+  if(!name||!email||!password||!gameId){
+    message("Please fill all required fields.");
     return;
   }
 
   try{
-    await addDoc(collection(db,"tournaments"),{
-      name,
-      type:$("tType").value,
-      maxPlayers:slots,
-      format:$("tFormat").value.trim(),
-      deadline:$("tDeadline").value,
-      status:"Pending",
-      createdAt:serverTimestamp(),
-      createdBy:currentUser.uid
+    const result=await createUserWithEmailAndPassword(auth,email,password);
+    const uid=result.user.uid;
+
+    await setDoc(doc(db,"users",uid),{
+      uid,name,email,gameId,whatsapp,country,
+      role:"player",
+      createdAt:serverTimestamp()
     });
 
-    msg("tMessage","Tournament created. Waiting for admin approval.");
+    await setDoc(doc(db,"playerStats",uid),{
+      uid,name,gameId,mp:0,w:0,d:0,l:0,
+      gf:0,ga:0,gd:0,pts:0,ais:0
+    });
 
-    $("tName").value="";
-    $("tSlots").value="";
-    $("tFormat").value="";
-
-    await loadTournaments();
-    await loadAdminData();
-
+    message("Account created successfully. Welcome!");
   }catch(e){
-    msg("tMessage",friendlyError(e));
+    message(e.message);
   }
-};
-window.createFixture=async()=>{if(!isAdmin())return;try{const tid=$("manualTournament").value||$("fixtureTournament").value;if(!tid)throw Error("Choose a tournament.");const t=await getDoc(doc(db,"tournaments",tid));const h=$("homeUid").value.trim(),a=$("awayUid").value.trim();if(!h||!a||h===a)throw Error("Enter two different player UIDs.");await addDoc(collection(db,"matches"),{tournamentId:tid,tournamentName:t.data()?.name||"Tournament",title:$("fixtureTitle").value.trim()||"Match",homeUid:h,awayUid:a,homeName:$("homeName").value.trim()||"Home",awayName:$("awayName").value.trim()||"Away",playerUids:[h,a],status:"scheduled",createdAt:serverTimestamp()});msg("fMessage","Fixture created.");await loadFixtures();}catch(e){msg("fMessage",friendlyError(e));}};
-async function loadAdminData(){if(!isAdmin())return;const ts=await getDocs(collection(db,"tournaments"));for(const id of ["fixtureTournament","manualTournament"]){const s=$(id);s.innerHTML='<option value="">Choose tournament</option>';ts.forEach(d=>{const o=document.createElement("option");o.value=d.id;o.textContent=d.data().name;s.append(o);});}
- const ps=await getDocs(collection(db,"publicPlayers"));for(const id of ["auctionPlayerSelect","coopPlayerOne","coopPlayerTwo"]){const s=$(id),label=id==="auctionPlayerSelect"?"Choose registered player":id==="coopPlayerOne"?"Choose player 1":"Choose player 2";s.innerHTML=`<option value="">${label}</option>`;ps.forEach(d=>{const o=document.createElement("option");o.value=d.id;o.textContent=`${d.data().name||"Player"} (${d.data().uniquePlayerId||d.id})`;s.append(o);});}
- const as=await getDocs(collection(db,"auctions"));$("auctionSelect").innerHTML='<option value="">Choose auction</option>';as.forEach(d=>{const o=document.createElement("option");o.value=d.id;o.textContent=d.data().name;$("auctionSelect").append(o);});
- const pool=await getDocs(collection(db,"auctionPlayers"));$("auctionSaleSelect").innerHTML='<option value="">Choose available player</option>';pool.forEach(d=>{if(d.data().status==="available"){const o=document.createElement("option");o.value=d.id;o.textContent=d.data().playerName;$("auctionSaleSelect").append(o);}});
- await loadPending();
-await loadTournamentManageList();
-                              }
-async function loadPending(){const box=$("pendingList");box.replaceChildren();const ms=await getDocs(query(collection(db,"matches"),where("status","==","scheduled")));let found=0;
- for(const md of ms.docs){const m=md.data(),subs=await getDocs(query(collection(db,"matchSubmissions"),where("matchId","==",md.id)));if(subs.empty)continue;found++;const byUid={};subs.forEach(s=>byUid[s.data().playerUid]=s.data());const h=byUid[m.homeUid],a=byUid[m.awayUid],el=document.createElement("div");el.className="item";const p=document.createElement("p");p.className="tag";p.textContent=`${m.title}: ${m.homeName} vs ${m.awayName}`;const detail=document.createElement("p");detail.textContent=`Home submission: ${h?`${h.scoreA}-${h.scoreB}`:"Waiting"} | Away submission: ${a?`${a.scoreA}-${a.scoreB}`:"Waiting"}`;el.append(p,detail);
- let match=false;if(h&&a){match=Number(h.scoreA)===Number(a.scoreB)&&Number(h.scoreB)===Number(a.scoreA);const status=document.createElement("p");status.className=match?"tag":"muted";status.textContent=match?"BOTH SCORES MATCH — READY FOR ADMIN APPROVAL":"SCORE CONFLICT — ADMIN REVIEW REQUIRED";el.append(status);}
- if(h&&a&&match){const b=document.createElement("button");b.textContent="APPROVE MATCH";b.onclick=()=>approveMatch(md.id);el.append(b);}
- if(h||a){const r=document.createElement("button");r.className="danger";r.textContent="REJECT SUBMISSIONS";r.onclick=()=>rejectMatchSubmissions(md.id);el.append(r);}
- box.append(el);}
- if(!found)box.textContent="No submitted results waiting for review.";}
-window.approveMatch=async matchId=>{if(!isAdmin())return;try{await runTransaction(db,async tx=>{const mr=doc(db,"matches",matchId),ms=await tx.get(mr);if(!ms.exists()||ms.data().status!=="scheduled")throw Error("Match is already processed.");const m=ms.data(),hr=doc(db,"matchSubmissions",matchId+"_"+m.homeUid),ar=doc(db,"matchSubmissions",matchId+"_"+m.awayUid),hs=await tx.get(hr),as=await tx.get(ar);if(!hs.exists()||!as.exists())throw Error("Both players must submit first.");const h=hs.data(),a=as.data();if(Number(h.scoreA)!==Number(a.scoreB)||Number(h.scoreB)!==Number(a.scoreA))throw Error("Scores do not match. Admin must resolve the dispute.");const home=Number(h.scoreA),away=Number(h.scoreB),hRef=statsRef(m.homeUid),aRef=statsRef(m.awayUid),hSnap=await tx.get(hRef),aSnap=await tx.get(aRef),oldH=hSnap.exists()?hSnap.data():{},oldA=aSnap.exists()?aSnap.data():{};
- const calc=(o,gf,ga)=>{const W=(+o.W||0)+(gf>ga?1:0),D=(+o.D||0)+(gf===ga?1:0),L=(+o.L||0)+(gf<ga?1:0),MP=(+o.MP||0)+1,GF=(+o.GF||0)+gf,GA=(+o.GA||0)+ga;return{...o,MP,W,D,L,GF,GA,GD:GF-GA,PTS:W*3+D,updatedAt:new Date().toISOString()};};
- tx.set(hRef,calc(oldH,home,away),{merge:true});tx.set(aRef,calc(oldA,away,home),{merge:true});tx.update(mr,{status:"completed",homeScore:home,awayScore:away,approvedAt:new Date().toISOString(),approvedBy:currentUser.uid});tx.update(hr,{status:"approved",reviewedAt:new Date().toISOString()});tx.update(ar,{status:"approved",reviewedAt:new Date().toISOString()});});
- msg("adminMessage","Match approved. Both players' stats updated once.");await loadAdminData();}catch(e){msg("adminMessage",friendlyError(e));}};
-window.rejectMatchSubmissions=async id=>{if(!isAdmin())return;try{const ms=await getDoc(doc(db,"matches",id));if(!ms.exists())throw Error("Match not found.");const batch=writeBatch(db);for(const uid of ms.data().playerUids||[]){const ref=doc(db,"matchSubmissions",id+"_"+uid),s=await getDoc(ref);if(s.exists())batch.update(ref,{status:"rejected",reviewedAt:new Date().toISOString()});}await batch.commit();await loadAdminData();}catch(e){msg("adminMessage",friendlyError(e));}};
-window.createAuction=async()=>{if(!isAdmin())return;const name=$("auctionName").value.trim();if(!name)return msg("auctionAdminMessage","Enter auction name.");try{await addDoc(collection(db,"auctions"),{name,status:"open",createdAt:serverTimestamp()});msg("auctionAdminMessage","Auction created.");await loadAdminData();await loadAuction();}catch(e){msg("auctionAdminMessage",friendlyError(e));}};
-window.addAuctionPlayer=async()=>{if(!isAdmin())return;try{const aid=$("auctionSelect").value,uid=$("auctionPlayerSelect").value;if(!aid||!uid)throw Error("Choose auction and player.");const p=await getDoc(doc(db,"publicPlayers",uid));if(!p.exists())throw Error("Player not found.");const q=await getDocs(query(collection(db,"auctionPlayers"),where("auctionId","==",aid),where("playerUid","==",uid)));if(!q.empty)throw Error("Player already added.");await addDoc(collection(db,"auctionPlayers"),{auctionId:aid,playerUid:uid,playerName:p.data().name||"Player",uniquePlayerId:p.data().uniquePlayerId||"",basePrice:Number($("auctionBasePrice").value)||0,status:"available",createdAt:serverTimestamp()});msg("auctionAdminMessage","Player added to auction pool.");await loadAdminData();await loadAuction();}catch(e){msg("auctionAdminMessage",friendlyError(e));}};
-window.sellAuctionPlayer=async()=>{await setAuctionStatus("sold");};window.markUnsold=async()=>{await setAuctionStatus("unsold");};
-async function setAuctionStatus(status){if(!isAdmin())return;try{const id=$("auctionSaleSelect").value;if(!id)throw Error("Choose an auction player.");const data={status,updatedAt:serverTimestamp()};if(status==="sold"){const team=$("auctionTeamName").value.trim();if(!team)throw Error("Enter winning team or club.");data.teamName=team;data.soldPrice=Number($("auctionSoldPrice").value)||0;}await setDoc(doc(db,"auctionPlayers",id),data,{merge:true});msg("auctionAdminMessage",status==="sold"?"Player marked SOLD.":"Player marked UNSOLD.");await loadAdminData();await loadAuction();}catch(e){msg("auctionAdminMessage",friendlyError(e));}}
-async function loadAuction(){const [as,ps]=await Promise.all([getDocs(collection(db,"auctions")),getDocs(collection(db,"auctionPlayers"))]),box=$("auctionList");box.replaceChildren();if(as.empty){box.textContent="No auction drafts yet.";return;}as.forEach(a=>{const el=document.createElement("div");el.className="item";const h=document.createElement("p");h.className="tag";h.textContent=a.data().name;el.append(h);ps.forEach(p=>{const x=p.data();if(x.auctionId!==a.id)return;const line=document.createElement("p");line.textContent=`${x.playerName} • ${x.status.toUpperCase()}${x.status==="sold"?` to ${x.teamName} for ${x.soldPrice} virtual points`:""} • Base ${x.basePrice||0}`;el.append(line);});box.append(el);});}
-window.createCoopTeam=async()=>{if(!isAdmin())return;try{const name=$("coopTeamName").value.trim(),a=$("coopPlayerOne").value,b=$("coopPlayerTwo").value;if(!name||!a||!b||a===b)throw Error("Enter a team name and choose two different players.");const [p1,p2]=await Promise.all([getDoc(doc(db,"publicPlayers",a)),getDoc(doc(db,"publicPlayers",b))]);await addDoc(collection(db,"coOpTeams"),{name,playerUids:[a,b],playerNames:[p1.data().name,p2.data().name],createdAt:serverTimestamp()});msg("coopAdminMessage","Co-op team created.");await loadCoop();}catch(e){msg("coopAdminMessage",friendlyError(e));}};
-async function loadCoop(){const s=await getDocs(collection(db,"coOpTeams")),box=$("coopList");box.replaceChildren();if(s.empty){box.textContent="No co-op teams yet.";return;}s.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.textContent=`${x.name}: ${(x.playerNames||[]).join(" + ")}`;box.append(el);});}
-window.createClub=async()=>{if(!isAdmin())return;try{const name=$("clubName").value.trim(),uid=$("clubCaptain").value.trim();if(!name||!uid)throw Error("Enter club name and captain UID.");const p=await getDoc(doc(db,"publicPlayers",uid));if(!p.exists())throw Error("Captain player not found.");await addDoc(collection(db,"clubs"),{name,captainUid:uid,captainName:p.data().name,description:$("clubDescription").value.trim(),squadUids:[uid],squadNames:[p.data().name],createdAt:serverTimestamp(),status:"active"});msg("clubMessage","Permanent club created.");await loadClubs();}catch(e){msg("clubMessage",friendlyError(e));}};
-async function loadClubs(){const s=await getDocs(collection(db,"clubs")),box=$("clubList");box.replaceChildren();if(s.empty){box.textContent="No permanent clubs yet.";return;}s.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";const h=document.createElement("p");h.className="tag";h.textContent=x.name;const p=document.createElement("p");p.textContent=`Captain: ${x.captainName||x.captainUid}`;const q=document.createElement("p");q.className="muted";q.textContent=x.description||"Permanent community club";el.append(h,p,q);box.append(el);});}
-async function loadBallon(){
- const [ms,ps,ws]=await Promise.all([getDocs(query(collection(db,"matches"),where("status","==","completed"))),getDocs(collection(db,"publicPlayers")),getDocs(collection(db,"ballonDor"))]);
- const names={};ps.forEach(x=>names[x.id]=x.data().name||"Player");
- const monthKey=new Date().toISOString().slice(0,7),monthLabel=new Date().toLocaleString("en-US",{month:"long",year:"numeric"}),totals={};
- ms.forEach(d=>{const m=d.data();if(!m.approvedAt||String(m.approvedAt).slice(0,7)!==monthKey)return;
-  for(const [uid,gf,ga] of [[m.homeUid,+m.homeScore,+m.awayScore],[m.awayUid,+m.awayScore,+m.homeScore]]){
-   if(!uid)return;if(!totals[uid])totals[uid]={uid,name:names[uid]||"Player",MP:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0};
-   const x=totals[uid];x.MP++;x.GF+=gf;x.GA+=ga;if(gf>ga){x.W++;x.PTS+=3;}else if(gf===ga){x.D++;x.PTS++;}else{x.L++;}
-  }
- });
- const top=Object.values(totals).sort((a,b)=>b.PTS-a.PTS||((b.GF-b.GA)-(a.GF-a.GA))||b.GF-a.GF).slice(0,5);
- const box=$("ballonList");box.replaceChildren();const heading=document.createElement("p");heading.className="tag";heading.textContent="TOP 5 — "+monthLabel;box.append(heading);
- if(!top.length){const empty=document.createElement("p");empty.textContent="No approved matches recorded for this month yet.";box.append(empty);}
- top.forEach((p,i)=>{const el=document.createElement("div");el.className="item";el.textContent=`#${i+1} ${p.name} • ${p.PTS} PTS • ${p.MP} MP • ${p.W} W • GD ${p.GF-p.GA}`;box.append(el);});
- const hall=$("hallList");hall.replaceChildren();ws.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.textContent=`🏆 ${x.month}: ${x.winnerName} — ${x.reason||""}`;hall.append(el);});if(ws.empty)hall.textContent="Hall of Fame is waiting for its first champion.";
 }
-window.confirmWinner=async()=>{if(!isAdmin())return;try{const uid=$("winnerUid").value.trim(),month=$("winnerMonth").value.trim();if(!uid||!month)throw Error("Month and winner UID required.");const p=await getDoc(doc(db,"publicPlayers",uid));if(!p.exists())throw Error("Player not found.");await addDoc(collection(db,"ballonDor"),{winnerUid:uid,winnerName:p.data().name,month,reason:$("winnerReason").value.trim(),confirmedBy:currentUser.uid,createdAt:serverTimestamp()});msg("winnerMessage","Winner confirmed and added to Hall of Fame.");await loadBallon();}catch(e){msg("winnerMessage",friendlyError(e));}};
-window.publishNotice=async()=>{if(!isAdmin())return;try{const title=$("noticeTitle").value.trim(),body=$("noticeBody").value.trim();if(!title||!body)throw Error("Enter title and notice details.");await addDoc(collection(db,"notices"),{title,body,createdAt:serverTimestamp(),createdBy:currentUser.uid});msg("noticeMessage","Notice published.");await loadNotices();}catch(e){msg("noticeMessage",friendlyError(e));}};
-async function loadNotices(){const s=await getDocs(collection(db,"notices")),box=$("noticeList"),home=$("homeNotices");box.replaceChildren();home.replaceChildren();s.forEach(d=>{const x=d.data();for(const target of [box,home]){const el=document.createElement("div");el.className="item";const h=document.createElement("p");h.className="tag";h.textContent=x.title||"Notice";const p=document.createElement("p");p.textContent=x.body||"";el.append(h,p);target.append(el);}});if(s.empty)box.textContent="No notices yet.";}
-onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){currentProfile=null;$("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");$("adminNav").classList.add("hidden");return;}
- try{const p=await getDoc(doc(db,"users",user.uid));if(!p.exists()){await signOut(auth);msg("authMessage","Player profile not found. Contact admin.");return;}currentProfile=p.data();$("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcome").textContent="WELCOME, "+(currentProfile.name||"PLAYER");$("adminNav").classList.toggle("hidden",!isAdmin());await showPage("home");await loadNotices();}catch(e){console.error(e);$("auth").classList.remove("hidden");msg("authMessage","Account loading error: "+friendlyError(e));}});
-window.loadTournamentManageList=async()=>{
- if(!isAdmin())return;
+window.register=register;
 
- const box=$("tournamentManageList");
- box.replaceChildren();
+async function login(){
+  const email=$("loginEmail").value.trim();
+  const password=$("loginPassword").value;
 
- const snap=await getDocs(collection(db,"tournaments"));
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+    message("Login successful.");
+  }catch(e){
+    message(e.message);
+  }
+}
+window.login=login;
 
- if(snap.empty){
-  box.textContent="No tournaments found.";
-  return;
- }
+async function logout(){
+  await signOut(auth);
+}
+window.logout=logout;
 
- snap.forEach(d=>{
-  const t=d.data();
-  const el=document.createElement("div");
-  el.className="item";
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
 
-  const title=document.createElement("p");
-  title.className="tag";
-  title.textContent=t.name||"Tournament";
-
-  const status=document.createElement("p");
-  status.className="muted";
-  status.textContent="Status: "+(t.status||"Open");
-
-  const btn=document.createElement("button");
-  btn.className="danger";
-  btn.textContent="DELETE TOURNAMENT";
-  btn.onclick=()=>deleteTournament(d.id,t.name);
-
-  el.append(title,status,btn);
-  box.append(el);
- });
-};
-
-window.deleteTournament=async(id,name)=>{
- if(!isAdmin())return;
-
- if(!confirm(
-  "Delete "+name+"?\n\nAll related registrations, fixtures and submissions will also be deleted. This cannot be undone."
- ))return;
-
- try{
-  const reg=await getDocs(query(
-   collection(db,"tournamentRegistrations"),
-   where("tournamentId","==",id)
-  ));
-
-  const matches=await getDocs(query(
-   collection(db,"matches"),
-   where("tournamentId","==",id)
-  ));
-
-  const submissionDocs=[];
-
-  for(const m of matches.docs){
-   const subs=await getDocs(query(
-    collection(db,"matchSubmissions"),
-    where("matchId","==",m.id)
-   ));
-   submissionDocs.push(...subs.docs);
+  if(!user){
+    currentProfile=null;
+    isAdmin=false;
+    $("authSection").classList.remove("hidden");
+    $("appSection").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden");
+    $("adminFeatureCard").classList.add("hidden");
+    return;
   }
 
-  const refs=[
-   ...reg.docs.map(d=>d.ref),
-   ...submissionDocs.map(d=>d.ref),
-   ...matches.docs.map(d=>d.ref),
-   doc(db,"tournaments",id)
-  ];
+  try{
+    const snap=await getDoc(doc(db,"users",user.uid));
+    if(!snap.exists()){
+      message("User profile not found. Please contact admin.");
+      return;
+    }
 
-  for(let i=0;i<refs.length;i+=450){
-   const batch=writeBatch(db);
-   refs.slice(i,i+450).forEach(ref=>batch.delete(ref));
-   await batch.commit();
+    currentProfile={uid:user.uid,...snap.data()};
+    isAdmin=currentProfile.role==="admin";
+
+    $("authSection").classList.add("hidden");
+    $("appSection").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden");
+    $("adminFeatureCard").classList.toggle("hidden",!isAdmin);
+    $("homePlayerName").textContent=currentProfile.name||"PLAYER";
+
+    await loadHome();
+  }catch(e){
+    message("Profile loading error: "+e.message);
   }
+});
 
-  alert("Tournament and related data deleted.");
+async function loadHome(){
+  if(!currentUser)return;
+  $("homePlayerName").textContent=currentProfile?.name||"PLAYER";
+}
 
+async function createTournament(){
+  if(!isAdmin)return alert("Admin only.");
+
+  const name=$("newTournamentName").value.trim();
+  const type=$("newTournamentType").value;
+  const slots=Number($("newTournamentSlots").value);
+  const groups=Number($("newTournamentGroups").value)||1;
+  const rules=$("newTournamentRules").value.trim();
+
+  if(!name||!slots||slots<2)return alert("Enter tournament name and valid slots.");
+
+  try{
+    await addDoc(collection(db,"tournaments"),{
+      name,type,slots,groups,rules,
+      status:"Pending",
+      createdBy:currentUser.uid,
+      createdAt:serverTimestamp()
+    });
+
+    alert("Tournament created. It is now pending approval.");
+    $("newTournamentName").value="";
+    $("newTournamentSlots").value="";
+    $("newTournamentRules").value="";
+    await loadTournaments();
+    await loadTournamentManageList();
+  }catch(e){
+    alert("Create failed: "+e.message);
+  }
+}
+window.createTournament=createTournament;
+
+async function loadTournaments(){
+  const box=$("tournamentList");
+  if(!box)return;
+  box.innerHTML="<div class='empty'>Loading tournaments...</div>";
+
+  try{
+    const snap=await getDocs(collection(db,"tournaments"));
+    allTournaments=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+    box.innerHTML="";
+    if(!allTournaments.length){
+      box.innerHTML="<div class='empty'>No tournaments available.</div>";
+      return;
+    }
+
+    for(const t of allTournaments){
+      const regs=await getDocs(query(
+        collection(db,"tournamentRegistrations"),
+        where("tournamentId","==",t.id)
+      ));
+      const joined=regs.docs.filter(r=>r.data().status==="approved").length;
+
+      const div=document.createElement("div");
+      div.className="item";
+      div.innerHTML=`
+        <div class="item-title">${safe(t.name)}</div>
+        <div class="small">Type: ${safe(t.type)} • Slots: ${joined}/${Number(t.slots)||0}</div>
+        <div class="small">Status: <span class="badge ${t.status==="Approved"?"approved":"pending"}">${safe(t.status||"Pending")}</span></div>
+        <div class="small">${safe(t.rules||"")}</div>
+        <div class="action-row">
+          <button data-open="${safe(t.id)}">OPEN</button>
+          <button class="btn-dark" data-join="${safe(t.id)}">JOIN</button>
+        </div>`;
+      box.appendChild(div);
+    }
+
+    box.querySelectorAll("[data-open]").forEach(b=>{
+      b.onclick=()=>openTournament(b.dataset.open);
+    });
+    box.querySelectorAll("[data-join]").forEach(b=>{
+      b.onclick=()=>joinTournament(b.dataset.join);
+    });
+  }catch(e){
+    box.innerHTML="<div class='empty'>Error: "+safe(e.message)+"</div>";
+  }
+}
+
+async function joinTournament(id){
+  if(!currentUser)return alert("Please login first.");
+
+  const t=allTournaments.find(x=>x.id===id);
+  if(!t)return alert("Tournament not found.");
+  if(t.status!=="Approved")return alert("This tournament is not open yet.");
+
+  try{
+    const regs=await getDocs(query(
+      collection(db,"tournamentRegistrations"),
+      where("tournamentId","==",id)
+    ));
+
+    const existing=regs.docs.find(r=>r.data().playerUid===currentUser.uid);
+    if(existing)return alert("You have already applied for this tournament.");
+
+    const approvedCount=regs.docs.filter(r=>r.data().status==="approved").length;
+    if(approvedCount>=Number(t.slots))return alert("Tournament slots are full.");
+
+    await addDoc(collection(db,"tournamentRegistrations"),{
+      tournamentId:id,
+      playerUid:currentUser.uid,
+      playerName:currentProfile.name||"Player",
+      gameId:currentProfile.gameId||"",
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+
+    alert("Registration submitted. Wait for admin approval.");
+    await loadTournaments();
+  }catch(e){
+    alert("Registration failed: "+e.message);
+  }
+}
+
+async function approveTournament(id){
+  if(!isAdmin)return;
+  await updateDoc(doc(db,"tournaments",id),{status:"Approved"});
+  alert("Tournament approved.");
+  await loadTournaments();
   await loadTournamentManageList();
+}
+window.approveTournament=approveTournament;
+
+async function rejectTournament(id){
+  if(!isAdmin)return;
+  await updateDoc(doc(db,"tournaments",id),{status:"Rejected"});
+  alert("Tournament rejected.");
+  await loadTournaments();
+  await loadTournamentManageList();
+}
+window.rejectTournament=rejectTournament;
+
+async function approveRegistration(id){
+  if(!isAdmin)return;
+  await updateDoc(doc(db,"tournamentRegistrations",id),{status:"approved"});
+  alert("Player registration approved.");
   await loadTournaments();
   await loadAdminData();
+}
+window.approveRegistration=approveRegistration;
 
- }catch(e){
-  alert("Delete failed: "+friendlyError(e));
- }
-};
-</script>
-</body></html>
+async function rejectRegistration(id){
+  if(!isAdmin)return;
+  await updateDoc(doc(db,"tournamentRegistrations",id),{status:"rejected"});
+  alert("Player registration rejected.");
+  await loadAdminData();
+}
+window.rejectRegistration=rejectRegistration;
+
+async function loadTournamentManageList(){
+  const box=$("adminTournamentList");
+  if(!box||!isAdmin)return;
+  box.innerHTML="";
+
+  const snap=await getDocs(collection(db,"tournaments"));
+  allTournaments=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+  for(const t of allTournaments){
+    const div=document.createElement("div");
+    div.className="item";
+    div.innerHTML=`
+      <div class="item-title">${safe(t.name)}</div>
+      <div class="small">${safe(t.type)} • ${safe(t.status||"Pending")}</div>
+      <div class="action-row">
+        ${t.status!=="Approved"?`<button data-approve-t="${safe(t.id)}">APPROVE</button>`:""}
+        <button class="btn-dark" data-reject-t="${safe(t.id)}">REJECT</button>
+        <button class="btn-red" data-delete-t="${safe(t.id)}">DELETE</button>
+      </div>`;
+    box.appendChild(div);
+  }
+
+  box.querySelectorAll("[data-approve-t]").forEach(b=>b.onclick=()=>approveTournament(b.dataset.approveT));
+  box.querySelectorAll("[data-reject-t]").forEach(b=>b.onclick=()=>rejectTournament(b.dataset.rejectT));
+  box.querySelectorAll("[data-delete-t]").forEach(b=>b.onclick=()=>deleteTournament(b.dataset.deleteT));
+}
+
+async function loadPending(){
+  if(!isAdmin)return;
+
+  const box=$("pendingRegistrations");
+  const matchBox=$("pendingMatches");
+  if(box)box.innerHTML="";
+  if(matchBox)matchBox.innerHTML="";
+
+  const snap=await getDocs(query(
+    collection(db,"tournamentRegistrations"),
+    where("status","==","pending")
+  ));
+
+  if(box){
+    if(!snap.size)box.innerHTML="<div class='empty'>No pending registrations.</div>";
+    snap.forEach(d=>{
+      const r=d.data();
+      const div=document.createElement("div");
+      div.className="item";
+      div.innerHTML=`
+        <b>${safe(r.playerName)}</b>
+        <div class="small">Game ID: ${safe(r.gameId)} • Tournament: ${safe(r.tournamentId)}</div>
+        <div class="action-row">
+          <button data-reg-yes="${d.id}">APPROVE</button>
+          <button class="btn-red" data-reg-no="${d.id}">REJECT</button>
+        </div>`;
+      box.appendChild(div);
+    });
+    box.querySelectorAll("[data-reg-yes]").forEach(b=>b.onclick=()=>approveRegistration(b.dataset.regYes));
+    box.querySelectorAll("[data-reg-no]").forEach(b=>b.onclick=()=>rejectRegistration(b.dataset.regNo));
+  }
+}
+
+async function loadAdminData(){
+  if(!isAdmin)return;
+  await loadPending();
+  await loadTournamentManageList();
+}
+
+async function openTournament(id){
+  currentTournamentId=id;
+  currentTournament=allTournaments.find(t=>t.id===id);
+
+  if(!currentTournament){
+    const snap=await getDoc(doc(db,"tournaments",id));
+    if(!snap.exists())return alert("Tournament not found.");
+    currentTournament={id,...snap.data()};
+  }
+
+  $("detailTournamentTitle").textContent=currentTournament.name;
+  $("detailTournamentInfo").innerHTML=`
+    <b>${safe(currentTournament.name)}</b>
+    <div class="small">Type: ${safe(currentTournament.type)}</div>
+    <div class="small">Status: ${safe(currentTournament.status)}</div>
+    <div class="small">${safe(currentTournament.rules||"")}</div>`;
+
+  await loadTournamentDetailData();
+  showPage("tournamentDetail");
+  showTournamentTab("fixtures");
+}
+
+async function loadTournamentDetailData(){
+  const snap=await getDocs(query(
+    collection(db,"matches"),
+    where("tournamentId","==",currentTournamentId)
+  ));
+  currentTournamentMatches=snap.docs.map(d=>({id:d.id,...d.data()}));
+  await renderTournamentFixtures();
+  await renderTournamentStandings();
+  await renderTournamentResults();
+}
+
+function showTournamentTab(tab){
+  ["fixtures","table","ranking","results"].forEach(x=>{
+    $("tournament"+x.charAt(0).toUpperCase()+x.slice(1)+"Tab")
+      .classList.toggle("hidden",x!==tab);
+  });
+}
+window.showTournamentTab=showTournamentTab;
+
+window.openTournament=openTournament;
+window.joinTournament=joinTournament;
+window.loadTournaments=loadTournaments;
+window.loadAdminData=loadAdminData;
+ /* ================================
+   TOURNAMENT FIXTURES & RESULTS
+================================ */
+
+async function getPlayerName(uid){
+  try{
+    const s=await getDoc(doc(db,"users",uid));
+    return s.exists()?(s.data().name||uid):uid;
+  }catch(e){return uid;}
+}
+
+async function generateFixtures(){
+  if(!isAdmin)return alert("Admin only.");
+
+  const tournamentId=$("fixtureTournament").value;
+  const groupCount=Math.max(1,Number($("fixtureGroupCount").value)||1);
+  if(!tournamentId)return alert("Select a tournament.");
+
+  const t=allTournaments.find(x=>x.id===tournamentId);
+  if(!t)return alert("Tournament not found.");
+
+  try{
+    const regSnap=await getDocs(query(
+      collection(db,"tournamentRegistrations"),
+      where("tournamentId","==",tournamentId),
+      where("status","==","approved")
+    ));
+
+    const players=regSnap.docs.map(d=>({
+      uid:d.data().playerUid,
+      name:d.data().playerName||"Player"
+    }));
+
+    if(players.length<2)return alert("At least 2 approved players required.");
+
+    const old=await getDocs(query(
+      collection(db,"matches"),
+      where("tournamentId","==",tournamentId)
+    ));
+    if(old.size){
+      if(!confirm("Fixtures already exist. Delete old fixtures and generate new ones?"))return;
+      const batch=writeBatch(db);
+      old.docs.forEach(d=>batch.delete(d.ref));
+      await batch.commit();
+    }
+
+    const batch=writeBatch(db);
+    let fixtures=[];
+
+    if(t.type==="Knockout"){
+      for(let i=0;i<players.length-1;i+=2){
+        if(players[i+1]){
+          fixtures.push({
+            tournamentId,homeUid:players[i].uid,
+            awayUid:players[i+1].uid,group:"Knockout",
+            status:"scheduled",round:"Round 1",
+            createdAt:serverTimestamp()
+          });
+        }
+      }
+    }else{
+      const groups=Array.from({length:Math.min(groupCount,players.length)},()=>[]);
+      players.forEach((p,i)=>groups[i%groups.length].push(p));
+
+      for(let g=0;g<groups.length;g++){
+        const groupName=String.fromCharCode(65+g);
+        const list=groups[g];
+        for(let i=0;i<list.length;i++){
+          for(let j=i+1;j<list.length;j++){
+            fixtures.push({
+              tournamentId,homeUid:list[i].uid,
+              awayUid:list[j].uid,group:groupName,
+              status:"scheduled",createdAt:serverTimestamp()
+            });
+          }
+        }
+      }
+    }
+
+    fixtures.forEach(f=>batch.set(doc(collection(db,"matches")),f));
+    await batch.commit();
+
+    alert(fixtures.length+" fixtures generated.");
+    await loadTournamentManageList();
+    if(currentTournamentId===tournamentId)await loadTournamentDetailData();
+  }catch(e){
+    alert("Fixture generation failed: "+e.message);
+  }
+}
+window.generateFixtures=generateFixtures;
+
+async function createFixture(){
+  if(!isAdmin)return alert("Admin only.");
+
+  const tournamentId=$("fixtureTournament").value;
+  const homeUid=$("manualHomeUid").value.trim();
+  const awayUid=$("manualAwayUid").value.trim();
+  const group=$("manualFixtureGroup").value.trim()||"A";
+
+  if(!tournamentId||!homeUid||!awayUid||homeUid===awayUid){
+    return alert("Enter valid tournament and two different player UIDs.");
+  }
+
+  try{
+    await addDoc(collection(db,"matches"),{
+      tournamentId,homeUid,awayUid,group,
+      status:"scheduled",createdAt:serverTimestamp()
+    });
+    alert("Fixture created.");
+    $("manualHomeUid").value="";
+    $("manualAwayUid").value="";
+    if(currentTournamentId===tournamentId)await loadTournamentDetailData();
+  }catch(e){alert("Failed: "+e.message);}
+}
+window.createFixture=createFixture;
+
+async function renderTournamentFixtures(){
+  const box=$("tournamentFixturesTab");
+  if(!box)return;
+
+  if(!currentTournamentMatches.length){
+    box.innerHTML="<div class='empty'>No fixtures yet.</div>";
+    return;
+  }
+
+  box.innerHTML="<h3>Fixtures</h3>";
+  for(const m of currentTournamentMatches){
+    const home=await getPlayerName(m.homeUid);
+    const away=await getPlayerName(m.awayUid);
+
+    const div=document.createElement("div");
+    div.className="item";
+    div.innerHTML=`
+      <div class="item-title">${safe(home)} vs ${safe(away)}</div>
+      <div class="small">Group: ${safe(m.group||"-")} • ${safe(m.status||"scheduled")}</div>
+      ${m.status==="completed"?`<div class="small">Score: ${Number(m.homeScore)} - ${Number(m.awayScore)}</div>`:""}
+      ${m.status!=="completed"?`
+        <div class="form-grid">
+          <div><label>Your score</label><input type="number" min="0" id="hs-${safe(m.id)}"></div>
+          <div><label>Opponent score</label><input type="number" min="0" id="as-${safe(m.id)}"></div>
+        </div>
+        <button data-submit-match="${safe(m.id)}">SUBMIT RESULT</button>
+      `:""}
+      <div class="small">Match ID: ${safe(m.id)}</div>`;
+    box.appendChild(div);
+  }
+
+  box.querySelectorAll("[data-submit-match]").forEach(b=>{
+    b.onclick=()=>submitMatchResult(b.dataset.submitMatch);
+  });
+}
+
+async function submitMatchResult(matchId){
+  if(!currentUser)return alert("Login required.");
+
+  const m=currentTournamentMatches.find(x=>x.id===matchId);
+  if(!m)return alert("Match not found.");
+  if(currentUser.uid!==m.homeUid&&currentUser.uid!==m.awayUid){
+    return alert("Only the two players can submit this result.");
+  }
+
+  const a=Number($("hs-"+matchId).value);
+  const b=Number($("as-"+matchId).value);
+  if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0){
+    return alert("Enter valid scores.");
+  }
+
+  const homeScore=currentUser.uid===m.homeUid?a:b;
+  const awayScore=currentUser.uid===m.homeUid?b:a;
+
+  try{
+    const ref=doc(db,"matchSubmissions",matchId);
+    const old=await getDoc(ref);
+    let data=old.exists()?old.data():{tournamentId:m.tournamentId,matchId};
+
+    if(data.homeUid===currentUser.uid||data.awayUid===currentUser.uid){
+      return alert("You have already submitted your score.");
+    }
+
+    if(currentUser.uid===m.homeUid){
+      data.homeUid=currentUser.uid;
+      data.homeScore=homeScore;
+    }else{
+      data.awayUid=currentUser.uid;
+      data.awayScore=awayScore;
+    }
+
+    data.updatedAt=serverTimestamp();
+    await setDoc(ref,data,{merge:true});
+
+    if(data.homeUid&&data.awayUid){
+      if(data.homeScore===data.awayScore){
+        alert("Both submissions match. Waiting for admin approval.");
+      }else{
+        alert("Scores do not match. Admin review required.");
+      }
+    }else{
+      alert("Score submitted. Waiting for opponent.");
+    }
+  }catch(e){alert("Submit failed: "+e.message);}
+}
+window.submitMatchResult=submitMatchResult;
+
+async function renderTournamentResults(){
+  const box=$("tournamentResultsTab");
+  if(!box)return;
+  const results=currentTournamentMatches.filter(m=>m.status==="completed");
+
+  if(!results.length){
+    box.innerHTML="<div class='empty'>No approved results yet.</div>";
+    return;
+  }
+
+  box.innerHTML="<h3>Approved Results</h3>";
+  for(const m of results){
+    const h=await getPlayerName(m.homeUid);
+    const a=await getPlayerName(m.awayUid);
+    box.innerHTML+=`
+      <div class="item">
+        <b>${safe(h)} ${Number(m.homeScore)} - ${Number(m.awayScore)} ${safe(a)}</b>
+        <div class="small">Group: ${safe(m.group||"-")}</div>
+      </div>`;
+  }
+}
+
+function calculateStandings(matches){
+  const stats={};
+
+  function add(uid){
+    if(!stats[uid])stats[uid]={
+      uid,mp:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0
+    };
+    return stats[uid];
+  }
+
+  matches.filter(m=>m.status==="completed").forEach(m=>{
+    const h=add(m.homeUid),a=add(m.awayUid);
+    const hs=Number(m.homeScore),as=Number(m.awayScore);
+
+    h.mp++;a.mp++;
+    h.gf+=hs;h.ga+=as;
+    a.gf+=as;a.ga+=hs;
+
+    if(hs>as){h.w++;h.pts+=3;a.l++;}
+    else if(hs<as){a.w++;a.pts+=3;h.l++;}
+    else{h.d++;a.d++;h.pts++;a.pts++;}
+  });
+
+  Object.values(stats).forEach(s=>s.gd=s.gf-s.ga);
+  return Object.values(stats).sort((a,b)=>
+    b.pts-a.pts||b.gd-a.gd||b.gf-a.gf
+  );
+}
+
+async function renderTournamentStandings(){
+  const box=$("tournamentTableTab");
+  const rankBox=$("tournamentRankingTab");
+  if(!box||!rankBox)return;
+
+  const groups={};
+  currentTournamentMatches.forEach(m=>{
+    const g=m.group||"A";
+    if(!groups[g])groups[g]=[];
+    groups[g].push(m);
+  });
+
+  const groupNames=Object.keys(groups).sort();
+  if(!groupNames.length){
+    box.innerHTML="<div class='empty'>No group standings yet.</div>";
+    rankBox.innerHTML="<div class='empty'>No group ranking yet.</div>";
+    return;
+  }
+
+  box.innerHTML="<h3>Points Table</h3>";
+  rankBox.innerHTML="<h3>Group-wise Ranking</h3>";
+
+  for(const g of groupNames){
+    const rows=calculateStandings(groups[g]);
+    let html=`<h4>GROUP ${safe(g)}</h4><div class="table-wrap"><table>
+      <tr><th>#</th><th>Player</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr>`;
+
+    for(let i=0;i<rows.length;i++){
+      const r=rows[i],name=await getPlayerName(r.uid);
+      html+=`<tr>
+        <td>${i+1}</td><td>${safe(name)}</td>
+        <td>${r.mp}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td>
+        <td>${r.gf}</td><td>${r.ga}</td><td>${r.gd}</td><td><b>${r.pts}</b></td>
+      </tr>`;
+    }
+    html+="</table></div>";
+    box.innerHTML+=html;
+    rankBox.innerHTML+=html;
+  }
+}
+
+async function approveMatch(id){
+  if(!isAdmin)return alert("Admin only.");
+
+  const m=currentTournamentMatches.find(x=>x.id===id);
+  if(!m)return alert("Match not found.");
+
+  try{
+    const sub=await getDoc(doc(db,"matchSubmissions",id));
+    if(!sub.exists())return alert("No score submissions found.");
+
+    const s=sub.data();
+    if(!s.homeUid||!s.awayUid)return alert("Waiting for both players.");
+    if(Number(s.homeScore)!==Number(s.awayScore)){
+      return alert("Scores do not match. Please review manually.");
+    }
+
+    await updateDoc(doc(db,"matches",id),{
+      homeScore:Number(s.homeScore),
+      awayScore:Number(s.awayScore),
+      status:"completed",
+      approvedBy:currentUser.uid,
+      approvedAt:serverTimestamp()
+    });
+
+    await updateDoc(doc(db,"matchSubmissions",id),{status:"approved"});
+    alert("Result approved.");
+    await loadTournamentDetailData();
+    await loadGlobalRanking();
+  }catch(e){alert("Approval failed: "+e.message);}
+}
+window.approveMatch=approveMatch;
+
+/* ================================
+   GLOBAL PLAYER RANKING
+================================ */
+
+async function loadGlobalRanking(){
+  const box=$("globalRankingTable");
+  if(!box)return;
+  box.innerHTML="<div class='empty'>Loading ranking...</div>";
+
+  try{
+    const [playersSnap,statsSnap]=await Promise.all([
+      getDocs(collection(db,"users")),
+      getDocs(collection(db,"playerStats"))
+    ]);
+
+    const players={};
+    playersSnap.forEach(d=>players[d.id]=d.data());
+
+    const rows=statsSnap.docs.map(d=>{
+      const s=d.data(),p=players[d.id]||{};
+      const mp=Number(s.mp)||0,w=Number(s.w)||0;
+      return {
+        uid:d.id,name:p.name||s.name||"Player",
+        mp,w,d:Number(s.d)||0,l:Number(s.l)||0,
+        win:mp?((w/mp)*100).toFixed(1):"0.0",
+        gf:Number(s.gf)||0,ga:Number(s.ga)||0,
+        gd:Number(s.gd)||0,pts:Number(s.pts)||0,
+        ais:Number(s.ais)||0
+      };
+    }).sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf);
+
+    if(!rows.length){
+      box.innerHTML="<div class='empty'>No ranking data.</div>";
+      return;
+    }
+
+    let html=`<div class="table-wrap"><table>
+      <tr><th>#</th><th>Player</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>WIN%</th><th>PTS</th><th>GF</th><th>GA</th><th>GD</th><th>AIS</th></tr>`;
+
+    rows.forEach((r,i)=>{
+      html+=`<tr><td>${i+1}</td><td>${safe(r.name)}</td>
+      <td>${r.mp}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td>
+      <td>${r.win}%</td><td>${r.pts}</td><td>${r.gf}</td>
+      <td>${r.ga}</td><td>${r.gd}</td><td>${r.ais}</td></tr>`;
+    });
+    box.innerHTML=html+"</table></div>";
+  }catch(e){
+    box.innerHTML="<div class='empty'>Ranking error: "+safe(e.message)+"</div>";
+  }
+}
+
+/* ================================
+   BALLON D'OR
+================================ */
+
+async function loadBallonDor(){
+  const top=$("ballonTopFive");
+  const winner=$("ballonWinner");
+  const hall=$("ballonHallOfFame");
+  if(!top||!winner||!hall)return;
+
+  try{
+    const snap=await getDocs(collection(db,"playerStats"));
+    const players=snap.docs.map(d=>({uid:d.id,...d.data()}));
+    players.sort((a,b)=>
+      (Number(b.pts)||0)-(Number(a.pts)||0)||
+      (Number(b.gd)||0)-(Number(a.gd)||0)||
+      (Number(b.gf)||0)-(Number(a.gf)||0)
+    );
+
+    top.innerHTML="<h3>Top 5 Nominees</h3>";
+    if(!players.length)top.innerHTML+="<div class='empty'>No nominees yet.</div>";
+
+    for(let i=0;i<Math.min(5,players.length);i++){
+      const p=players[i];
+      top.innerHTML+=`<div class="item">${i+1}. <b>${safe(p.name||p.uid)}</b>
+        <div class="small">PTS: ${Number(p.pts)||0} • W: ${Number(p.w)||0}</div></div>`;
+    }
+
+    const winnerSnap=await getDocs(collection(db,"ballonDorWinners"));
+    winner.innerHTML="<h3>Current Winner</h3>";
+    if(!winnerSnap.size)winner.innerHTML+="<div class='empty'>Winner not confirmed.</div>";
+    winnerSnap.forEach(d=>{
+      const w=d.data();
+      winner.innerHTML+=`<div class="item">🏆 <b>${safe(w.playerName)}</b>
+        <div class="small">${safe(w.period||"")}</div></div>`;
+    });
+
+    hall.innerHTML="";
+    if(!winnerSnap.size)hall.innerHTML="<div class='empty'>Hall of Fame is empty.</div>";
+    winnerSnap.forEach(d=>{
+      const w=d.data();
+      hall.innerHTML+=`<div class="item">🏅 ${safe(w.playerName)} — ${safe(w.period||"")}</div>`;
+    });
+
+    if(isAdmin){
+      top.innerHTML+=`
+        <hr><h3>Admin: Confirm Ballon d'Or Winner</h3>
+        <select id="ballonWinnerSelect">
+          ${players.slice(0,5).map(p=>`<option value="${safe(p.uid)}">${safe(p.name||p.uid)}</option>`).join("")}
+        </select>
+        <input id="ballonPeriod" placeholder="Month / Season e.g. December 2026">
+        <button id="confirmBallonBtn">CONFIRM WINNER</button>`;
+      $("confirmBallonBtn").onclick=confirmBallonWinner;
+    }
+  }catch(e){
+    top.innerHTML="<div class='empty'>Ballon d'Or error: "+safe(e.message)+"</div>";
+  }
+}
+
+async function confirmBallonWinner(){
+  if(!isAdmin)return;
+  const uid=$("ballonWinnerSelect").value;
+  const period=$("ballonPeriod").value.trim();
+  if(!uid||!period)return alert("Select player and enter period.");
+
+  const p=await getDoc(doc(db,"playerStats",uid));
+  const u=await getDoc(doc(db,"users",uid));
+  const name=u.exists()?u.data().name:(p.data()?.name||uid);
+
+  await addDoc(collection(db,"ballonDorWinners"),{
+    playerUid:uid,playerName:name,period,
+    confirmedBy:currentUser.uid,
+    createdAt:serverTimestamp()
+  });
+  alert("Ballon d'Or winner confirmed.");
+  await loadBallonDor();
+}
+window.confirmBallonWinner=confirmBallonWinner;
+
+/* ================================
+   PROFILE
+================================ */
+
+async function loadProfile(){
+  if(!currentUser)return;
+  const box=$("profileContent");
+  const s=await getDoc(doc(db,"playerStats",currentUser.uid));
+  const stats=s.exists()?s.data():{};
+
+  box.innerHTML=`
+    <h3>${safe(currentProfile.name)}</h3>
+    <div class="small">Email: ${safe(currentProfile.email)}</div>
+    <div class="small">eFootball User ID: ${safe(currentProfile.gameId)}</div>
+    <div class="small">WhatsApp: ${safe(currentProfile.whatsapp||"-")}</div>
+    <div class="small">Country: ${safe(currentProfile.country||"-")}</div>
+    <hr>
+    <div class="form-grid">
+      <div class="item">MP: ${Number(stats.mp)||0}</div>
+      <div class="item">W: ${Number(stats.w)||0}</div>
+      <div class="item">D: ${Number(stats.d)||0}</div>
+      <div class="item">L: ${Number(stats.l)||0}</div>
+      <div class="item">PTS: ${Number(stats.pts)||0}</div>
+      <div class="item">GD: ${Number(stats.gd)||0}</div>
+    </div>`;
+}
+
+/* ================================
+   AUCTION - VIRTUAL POINTS ONLY
+================================ */
+
+async function loadAuction(){
+  const box=$("auctionContent");
+  box.innerHTML="<h3>Auction Draft</h3>";
+
+  const snap=await getDocs(collection(db,"auctionPlayers"));
+  if(!snap.size)box.innerHTML+="<div class='empty'>No auction players listed yet.</div>";
+
+  snap.forEach(d=>{
+    const p=d.data();
+    box.innerHTML+=`<div class="item">
+      <b>${safe(p.playerName)}</b>
+      <div class="small">Base virtual points: ${Number(p.basePoints)||0}</div>
+      <div class="small">Status: ${safe(p.status||"Available")}</div>
+    </div>`;
+  });
+
+  if(isAdmin){
+    box.innerHTML+=`
+      <hr><h3>Add Auction Player</h3>
+      <input id="auctionPlayerName" placeholder="Player name">
+      <input id="auctionBasePoints" type="number" placeholder="Base virtual points">
+      <button id="addAuctionPlayer">ADD PLAYER</button>`;
+    $("addAuctionPlayer").onclick=async()=>{
+      const name=$("auctionPlayerName").value.trim();
+      const points=Number($("auctionBasePoints").value);
+      if(!name||points<0)return alert("Enter valid details.");
+      await addDoc(collection(db,"auctionPlayers"),{
+        playerName:name,basePoints:points,
+        status:"Available",createdAt:serverTimestamp()
+      });
+      await loadAuction();
+    };
+  }
+}
+
+/* ================================
+   CO-OP
+================================ */
+
+async function loadCoop(){
+  const box=$("coopContent");
+  const snap=await getDocs(collection(db,"coopTeams"));
+  box.innerHTML="<h3>Co-op Teams</h3>";
+
+  if(!snap.size)box.innerHTML+="<div class='empty'>No Co-op teams created yet.</div>";
+
+  snap.forEach(d=>{
+    const t=d.data();
+    box.innerHTML+=`<div class="item">
+      <b>${safe(t.teamName)}</b>
+      <div class="small">Captain: ${safe(t.captainName||"-")}</div>
+      <div class="small">Members: ${safe((t.members||[]).join(", "))}</div>
+    </div>`;
+  });
+
+  if(isAdmin){
+    box.innerHTML+=`
+      <hr><h3>Create Co-op Team</h3>
+      <input id="coopTeamName" placeholder="Team name">
+      <input id="coopCaptainName" placeholder="Captain name">
+      <textarea id="coopMembers" placeholder="Member names separated by commas"></textarea>
+      <button id="createCoopTeam">CREATE TEAM</button>`;
+    $("createCoopTeam").onclick=async()=>{
+      const name=$("coopTeamName").value.trim();
+      const captain=$("coopCaptainName").value.trim();
+      const members=$("coopMembers").value.split(",").map(x=>x.trim()).filter(Boolean);
+      if(!name)return alert("Enter team name.");
+      await addDoc(collection(db,"coopTeams"),{
+        teamName:name,captainName:captain,members,
+        createdAt:serverTimestamp()
+      });
+      await loadCoop();
+    };
+  }
+}
+
+/* ================================
+   CLUBS
+================================ */
+
+async function loadClubs(){
+  const box=$("clubsContent");
+  const snap=await getDocs(collection(db,"clubs"));
+  box.innerHTML="<h3>Permanent Clubs</h3>";
+
+  if(!snap.size)box.innerHTML+="<div class='empty'>No clubs created yet.</div>";
+
+  snap.forEach(d=>{
+    const c=d.data();
+    box.innerHTML+=`<div class="item">
+      <b>${safe(c.clubName)}</b>
+      <div class="small">Captain: ${safe(c.captain||"-")}</div>
+      <div class="small">Players: ${safe((c.players||[]).join(", "))}</div>
+    </div>`;
+  });
+
+  if(isAdmin){
+    box.innerHTML+=`
+      <hr><h3>Create / Customize Club</h3>
+      <input id="clubName" placeholder="Club name">
+      <input id="clubCaptain" placeholder="Captain">
+      <textarea id="clubPlayers" placeholder="Player names separated by commas"></textarea>
+      <button id="createClub">SAVE CLUB</button>`;
+    $("createClub").onclick=async()=>{
+      const name=$("clubName").value.trim();
+      const captain=$("clubCaptain").value.trim();
+      const players=$("clubPlayers").value.split(",").map(x=>x.trim()).filter(Boolean);
+      if(!name)return alert("Enter club name.");
+      await addDoc(collection(db,"clubs"),{
+        clubName:name,captain,players,
+        updatedAt:serverTimestamp()
+      });
+      await loadClubs();
+    };
+  }
+}
+
+/* ================================
+   NOTICES
+================================ */
+
+async function loadNotices(){
+  const box=$("noticeList");
+  box.innerHTML="<div class='empty'>Loading notices...</div>";
+
+  try{
+    const snap=await getDocs(collection(db,"notices"));
+    box.innerHTML="";
+    if(!snap.size)box.innerHTML="<div class='empty'>No notices published.</div>";
+
+    snap.forEach(d=>{
+      const n=d.data();
+      box.innerHTML+=`<div class="item">
+        <b>${safe(n.title)}</b>
+        <div class="small">${safe(n.text)}</div>
+      </div>`;
+    });
+  }catch(e){
+    box.innerHTML="<div class='empty'>"+safe(e.message)+"</div>";
+  }
+}
+
+async function publishNotice(){
+  if(!isAdmin)return;
+  const title=$("noticeTitle").value.trim();
+  const textValue=$("noticeText").value.trim();
+  if(!title||!textValue)return alert("Enter notice title and details.");
+
+  try{
+    await addDoc(collection(db,"notices"),{
+      title,text:textValue,
+      createdBy:currentUser.uid,
+      createdAt:serverTimestamp()
+    });
+    alert("Notice published.");
+    $("noticeTitle").value="";
+    $("noticeText").value="";
+    await loadNotices();
+  }catch(e){alert("Publish failed: "+e.message);}
+}
+window.publishNotice=publishNotice;
+
+/* ================================
+   DELETE TOURNAMENT
+================================ */
+
+async function deleteTournament(id){
+  if(!isAdmin)return;
+  if(!confirm("Delete this tournament and its fixtures and registrations?"))return;
+
+  try{
+    const collectionsToClean=["tournamentRegistrations","matches","matchSubmissions"];
+
+    for(const name of collectionsToClean){
+      const snap=await getDocs(query(
+        collection(db,name),
+        where("tournamentId","==",id)
+      ));
+
+      for(let i=0;i<snap.docs.length;i+=400){
+        const batch=writeBatch(db);
+        snap.docs.slice(i,i+400).forEach(d=>batch.delete(d.ref));
+        await batch.commit();
+      }
+    }
+
+    await deleteDoc(doc(db,"tournaments",id));
+    alert("Tournament deleted.");
+    await loadTournaments();
+    await loadTournamentManageList();
+  }catch(e){alert("Delete failed: "+e.message);}
+}
+window.deleteTournament=deleteTournament;
+
+/* ================================
+   ADMIN MATCH APPROVAL LIST
+================================ */
+
+async function loadPendingMatches(){
+  if(!isAdmin)return;
+  const box=$("pendingMatches");
+  if(!box)return;
+  box.innerHTML="";
+
+  const snap=await getDocs(query(
+    collection(db,"matchSubmissions"),
+    where("status","!=","approved")
+  ));
+
+  if(!snap.size){
+    box.innerHTML="<div class='empty'>No submitted results.</div>";
+    return;
+  }
+
+  for(const d of snap.docs){
+    const s=d.data();
+    const m=await getDoc(doc(db,"matches",d.id));
+    if(!m.exists())continue;
+    const match=m.data();
+
+    const div=document.createElement("div");
+    div.className="item";
+    div.innerHTML=`
+      <b>${safe(await getPlayerName(match.homeUid))} vs ${safe(await getPlayerName(match.awayUid))}</b>
+      <div class="small">Submitted: ${s.homeScore??"?"} - ${s.awayScore??"?"}</div>
+      <div class="small">Match: ${safe(d.id)}</div>
+      <button data-approve-match="${safe(d.id)}">APPROVE RESULT</button>`;
+    box.appendChild(div);
+  }
+
+  box.querySelectorAll("[data-approve-match]").forEach(b=>{
+    b.onclick=async()=>{
+      const id=b.dataset.approveMatch;
+      const m=await getDoc(doc(db,"matches",id));
+      if(!m.exists())return alert("Match missing.");
+      currentTournamentId=m.data().tournamentId;
+      const t=await getDoc(doc(db,"tournaments",currentTournamentId));
+      currentTournament={id:currentTournamentId,...t.data()};
+      const ms=await getDocs(query(
+        collection(db,"matches"),
+        where("tournamentId","==",currentTournamentId)
+      ));
+      currentTournamentMatches=ms.docs.map(x=>({id:x.id,...x.data()}));
+      await approveMatch(id);
+      await loadPendingMatches();
+    };
+  });
+}
+
+/* Replace admin data loader with complete version */
+async function loadAdminData(){
+  if(!isAdmin)return;
+  await loadPending();
+  await loadTournamentManageList();
+  await loadPendingMatches();
+
+  const select=$("fixtureTournament");
+  if(select){
+    select.innerHTML="";
+    allTournaments.forEach(t=>{
+      const option=document.createElement("option");
+      option.value=t.id;
+      option.textContent=t.name;
+      select.appendChild(option);
+    });
+  }
+}
+window.loadAdminData=loadAdminData;
+
+/* Load player and tournament screens after login */
