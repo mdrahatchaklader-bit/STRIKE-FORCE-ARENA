@@ -169,12 +169,47 @@ window.submitResult=async()=>{const id=$("resultMatch").value,a=Number($("myScor
  }catch(e){msg("resultMessage",friendlyError(e));}};
 async function loadResultTools(){await loadFixtures();await loadMySubmissions();}
 async function loadMySubmissions(){const s=await getDocs(query(collection(db,"matchSubmissions"),where("playerUid","==",currentUser.uid))),box=$("mySubmissions");box.replaceChildren();s.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";el.textContent=`Match ${x.matchId}: ${x.scoreA}-${x.scoreB} • ${String(x.status).toUpperCase()}`;box.append(el);});if(s.empty)box.textContent="No submissions yet.";}
-window.createTournament=async()=>{if(!isAdmin())return;const name=$("tName").value.trim(),slots=Number($("tSlots").value)||0;if(!name){msg("tMessage","Enter tournament name.");return;}if(slots<0||slots>32){msg("tMessage","For this version, slot limit is 0–32 so automatic fixture generation stays within Firestore limits.");return;}
- try{await addDoc(collection(db,"tournaments"),{name,type:$("tType").value,maxPlayers:slots,format:$("tFormat").value.trim(),deadline:$("tDeadline").value,status:"Open",createdAt:serverTimestamp(),createdBy:currentUser.uid});msg("tMessage","Tournament created.");await loadTournaments();await loadAdminData();}catch(e){msg("tMessage",friendlyError(e));}};
-window.generateFixtures=async()=>{if(!isAdmin())return;try{const tid=$("fixtureTournament").value;if(!tid)throw Error("Choose a tournament.");const ts=await getDoc(doc(db,"tournaments",tid));if(!ts.exists())throw Error("Tournament not found.");const regs=await getDocs(query(collection(db,"tournamentRegistrations"),where("tournamentId","==",tid)));const players=regs.docs.map(x=>x.data());if(players.length<2)throw Error("At least two registered players are required.");
- const old=await getDocs(query(collection(db,"matches"),where("tournamentId","==",tid)));if(!old.empty)throw Error("Fixtures already exist for this tournament. Delete or finish them before generating again.");
- const batch=writeBatch(db);let count=0;for(let i=0;i<players.length;i++)for(let j=i+1;j<players.length;j++){const h=players[i],a=players[j],ref=doc(collection(db,"matches"));batch.set(ref,{tournamentId:tid,tournamentName:ts.data().name,title:"Match "+String(++count).padStart(2,"0"),homeUid:h.playerUid,awayUid:a.playerUid,homeName:h.playerName,awayName:a.playerName,playerUids:[h.playerUid,a.playerUid],status:"scheduled",createdAt:serverTimestamp()});}
- await batch.commit();msg("generateMessage",`${count} round-robin fixtures created.`);await loadFixtures();}catch(e){msg("generateMessage",friendlyError(e));}};
+window.createTournament=async()=>{
+  if(!isAdmin()) return;
+
+  const name=$("tName").value.trim();
+  const slots=Number($("tSlots").value)||0;
+
+  if(!name){
+    msg("tMessage","Enter tournament name.");
+    return;
+  }
+
+  if(slots<0||slots>32){
+    msg("tMessage","Slot limit is 0–32.");
+    return;
+  }
+
+  try{
+    await addDoc(collection(db,"tournaments"),{
+      name,
+      type:$("tType").value,
+      maxPlayers:slots,
+      format:$("tFormat").value.trim(),
+      deadline:$("tDeadline").value,
+      status:"Pending",
+      createdAt:serverTimestamp(),
+      createdBy:currentUser.uid
+    });
+
+    msg("tMessage","Tournament created. Waiting for admin approval.");
+
+    $("tName").value="";
+    $("tSlots").value="";
+    $("tFormat").value="";
+
+    await loadTournaments();
+    await loadAdminData();
+
+  }catch(e){
+    msg("tMessage",friendlyError(e));
+  }
+};
 window.createFixture=async()=>{if(!isAdmin())return;try{const tid=$("manualTournament").value||$("fixtureTournament").value;if(!tid)throw Error("Choose a tournament.");const t=await getDoc(doc(db,"tournaments",tid));const h=$("homeUid").value.trim(),a=$("awayUid").value.trim();if(!h||!a||h===a)throw Error("Enter two different player UIDs.");await addDoc(collection(db,"matches"),{tournamentId:tid,tournamentName:t.data()?.name||"Tournament",title:$("fixtureTitle").value.trim()||"Match",homeUid:h,awayUid:a,homeName:$("homeName").value.trim()||"Home",awayName:$("awayName").value.trim()||"Away",playerUids:[h,a],status:"scheduled",createdAt:serverTimestamp()});msg("fMessage","Fixture created.");await loadFixtures();}catch(e){msg("fMessage",friendlyError(e));}};
 async function loadAdminData(){if(!isAdmin())return;const ts=await getDocs(collection(db,"tournaments"));for(const id of ["fixtureTournament","manualTournament"]){const s=$(id);s.innerHTML='<option value="">Choose tournament</option>';ts.forEach(d=>{const o=document.createElement("option");o.value=d.id;o.textContent=d.data().name;s.append(o);});}
  const ps=await getDocs(collection(db,"publicPlayers"));for(const id of ["auctionPlayerSelect","coopPlayerOne","coopPlayerTwo"]){const s=$(id),label=id==="auctionPlayerSelect"?"Choose registered player":id==="coopPlayerOne"?"Choose player 1":"Choose player 2";s.innerHTML=`<option value="">${label}</option>`;ps.forEach(d=>{const o=document.createElement("option");o.value=d.id;o.textContent=`${d.data().name||"Player"} (${d.data().uniquePlayerId||d.id})`;s.append(o);});}
