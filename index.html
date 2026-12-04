@@ -76,10 +76,37 @@ footer{text-align:center;padding:20px;color:#8792a8;font-size:12px}
 <select id="tType"><option>Solo</option><option>Knockout</option><option>Co-op</option><option>Division</option><option>Auction</option><option>League</option><option>Club</option></select>
 <div class="two"><input id="tSlots" type="number" min="2" max="32" placeholder="Maximum player slots (max 32 for auto fixtures)"><input id="tDeadline" type="datetime-local"></div>
 <textarea id="tFormat" placeholder="Rules / game settings / notice"></textarea><button onclick="createTournament()">CREATE TOURNAMENT</button><p id="tMessage" class="notice"></p>
-<hr><h3>Generate Fixtures</h3><select id="fixtureTournament"><option value="">Choose tournament</option></select><button onclick="generateFixtures()">GENERATE ROUND ROBIN FIXTURES</button><p class="muted">Generates a single round-robin schedule for registered players. Knockout brackets can be created by admin using manual fixtures.</p><p id="generateMessage" class="notice"></p>
+<hr>
+<h3>TOURNAMENT FIXTURE CONTROL</h3>
+
+<select id="fixtureTournament">
+<option value="">Choose tournament</option>
+</select>
+
+<select id="fixtureGroupCount">
+<option value="2">2 Groups</option>
+<option value="3">3 Groups</option>
+<option value="4" selected>4 Groups</option>
+<option value="5">5 Groups</option>
+<option value="6">6 Groups</option>
+<option value="8">8 Groups</option>
+</select>
+
+<p class="muted">
+Single & Auction: Automatic Group + Round Robin.
+Club: Admin Custom Group Setup.
+Knockout: Direct Knockout Fixtures.
+Co-op: Existing System.
+</p>
+
+<button onclick="generateFixtures()">GENERATE FIXTURES</button>
+<p id="generateMessage" class="notice"></p>
  <hr>
 <h3>TOURNAMENT APPROVAL</h3>
 <div id="tournamentApprovalList"></div>
+ <hr>
+<h3>TOURNAMENT MANAGEMENT</h3>
+<div id="tournamentManageList"></div>
 <hr><h3>Create Manual Fixture</h3><select id="manualTournament"><option value="">Choose tournament</option></select><input id="fixtureTitle" placeholder="Match title"><div class="two"><input id="homeUid" placeholder="Home Player UID"><input id="awayUid" placeholder="Away Player UID"></div><div class="two"><input id="homeName" placeholder="Home player/team name"><input id="awayName" placeholder="Away player/team name"></div><button onclick="createFixture()">CREATE FIXTURE</button><p id="fMessage" class="notice"></p>
 <hr><h3>Result Review</h3><div id="pendingList"></div>
 <hr><h3>Auction Management</h3><input id="auctionName" placeholder="Auction / Draft Name"><button onclick="createAuction()">CREATE AUCTION</button><p id="auctionAdminMessage" class="notice"></p>
