@@ -57,14 +57,14 @@ import {getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,collection,getDocs,query
 
 /* PASTE YOUR EXISTING FIREBASE WEB CONFIG BELOW */
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
+  apiKey: "AIzaSyDTV9Qfp-BkiDVDAsnZJlHDG2l8-kVWcio",
   authDomain: "strike-force-43ced.firebaseapp.com",
   projectId: "strike-force-43ced",
   storageBucket: "strike-force-43ced.firebasestorage.app",
   messagingSenderId: "319265959532",
-  appId: "1:319265959532:web:69d95c8ed11b7b564df249"
+  appId: "1:319265959532:web:69d95c8ed11b7b564df249",
+  measurementId: "G-MCY2LEK02C"
 };
-
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 let currentUser=null,profile=null,authType="register",activeClub=null;
 const $=id=>document.getElementById(id);
